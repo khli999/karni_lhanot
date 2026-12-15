@@ -482,11 +482,11 @@
       letter-spacing: 1px;
     }
     .code-input {
-      font-size: 20px !important;
-      font-weight: 900;
-      text-align: center;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px !important;
+      font-weight: 700;
+      text-align: left;
+      letter-spacing: 0.3px;
       direction: ltr;
     }
     .preset-grid {
@@ -521,11 +521,12 @@
     }
     .device-id-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 900;
       color: var(--primary-dark);
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       direction: ltr;
+      word-break: break-all;
     }
     .contact-card {
       background: #f8fafc;
@@ -810,8 +811,8 @@
 
       <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;" id="lblDeviceId">رقم جهازك الخاص (Device ID):</div>
       <div class="device-id-box">
-        <div class="device-id-code" id="actDeviceIdVal">KH-0000-0000</div>
-        <button class="btn btn-primary" style="padding:8px 12px;font-size:12px;" id="btnCopyDeviceId" onclick="copyDeviceId()">📋 نسخ</button>
+        <div class="device-id-code" id="actDeviceIdVal">KH-0000-0000-0000</div>
+        <button class="btn btn-primary" style="padding:8px 12px;font-size:12px;flex-shrink:0;" id="btnCopyDeviceId" onclick="copyDeviceId()">📋 نسخ</button>
       </div>
 
       <button class="btn btn-wa-solid" style="width:100%;padding:13px;font-size:15px;margin-bottom:14px;" id="btnRequestCodeWa" onclick="requestActivationViaWa()">
@@ -819,8 +820,8 @@
       </button>
 
       <div class="field">
-        <label id="lblActivationCode">عندك كود التفعيل؟ أدخلو هنا:</label>
-        <input type="text" id="activationCodeInput" class="code-input" maxlength="14" placeholder="XXXX-XXXX-XXXX" oninput="formatCodeInput(this)">
+        <label id="lblActivationCode">عندك كود التفعيل؟ لصّقو هنا (KH1-...):</label>
+        <input type="text" id="activationCodeInput" class="code-input" placeholder="KH1-..." autocomplete="off" spellcheck="false">
       </div>
       <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;" id="btnApplyCode" onclick="applyActivationCode()">🔓 تفعيل التطبيق الآن</button>
 
@@ -985,87 +986,261 @@
   </div>
 
   <script>
+    /**
+     * KarnetLicense — نظام تفعيل أوفلاين محصّن (ECDSA P-256)
+     * المفتاح العام مطابق تلقائياً مع admin-keys.html
+     */
+    const KarnetLicense = (() => {
+      const PUB_X = "64052357ee2cb10c55acda9aeee325b635a4b7b9cf19eae8921aa4c0eb79bcba";
+      const PUB_Y = "facf8f726c3b45cc10bd5614722832bb50f377c78da89b166511b3a142949c52";
+
+      const P  = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
+      const N  = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+      const A  = P - 3n;
+      const Gx = 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n;
+      const Gy = 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n;
+
+      const mod = (a, m) => ((a % m) + m) % m;
+      function inv(a, m) {
+        a = mod(a, m);
+        let lm = 1n, hm = 0n, low = a, high = m;
+        while (low > 1n) {
+          const r = high / low;
+          [lm, hm] = [hm - lm * r, lm];
+          [low, high] = [high - low * r, low];
+        }
+        return mod(lm, m);
+      }
+      function pointAdd(p1, p2) {
+        if (!p1) return p2;
+        if (!p2) return p1;
+        const [x1, y1] = p1, [x2, y2] = p2;
+        let lam;
+        if (x1 === x2) {
+          if (mod(y1 + y2, P) === 0n) return null;
+          lam = mod((3n * x1 * x1 + A) * inv(2n * y1, P), P);
+        } else {
+          lam = mod((y2 - y1) * inv(x2 - x1, P), P);
+        }
+        const x3 = mod(lam * lam - x1 - x2, P);
+        const y3 = mod(lam * (x1 - x3) - y1, P);
+        return [x3, y3];
+      }
+      function pointMul(k, pt) {
+        let res = null, add = pt;
+        while (k > 0n) {
+          if (k & 1n) res = pointAdd(res, add);
+          add = pointAdd(add, add);
+          k >>= 1n;
+        }
+        return res;
+      }
+      function sha256Hex(str) {
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const bytes = Array.from(new TextEncoder().encode(str));
+        const bitLen = bytes.length * 8;
+        bytes.push(0x80);
+        while (bytes.length % 64 !== 56) bytes.push(0);
+        const hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+        bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+        const rrot = (n, b) => (n >>> b) | (n << (32 - b));
+        for (let i = 0; i < bytes.length; i += 64) {
+          const w = new Int32Array(64);
+          for (let j = 0; j < 16; j++) w[j] = (bytes[i+j*4]<<24)|(bytes[i+j*4+1]<<16)|(bytes[i+j*4+2]<<8)|bytes[i+j*4+3];
+          for (let j = 16; j < 64; j++) {
+            const s0 = rrot(w[j-15], 7) ^ rrot(w[j-15], 18) ^ (w[j-15] >>> 3);
+            const s1 = rrot(w[j-2], 17) ^ rrot(w[j-2], 19) ^ (w[j-2] >>> 10);
+            w[j] = (w[j-16] + s0 + w[j-7] + s1) | 0;
+          }
+          let [a,b,c,d,e,f,g,h] = H;
+          for (let j = 0; j < 64; j++) {
+            const S1 = rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[j] + w[j]) | 0;
+            const S0 = rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+          }
+          H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+          H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+        }
+        return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+      }
+      function bytesToBigInt(bytes) {
+        let hex = '';
+        for (const b of bytes) hex += b.toString(16).padStart(2, '0');
+        return BigInt('0x' + hex);
+      }
+      function fromBase64Url(str) {
+        let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        return Uint8Array.from(bin, c => c.charCodeAt(0));
+      }
+
+      function lsGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+      function lsSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+
+      function openDB() {
+        return new Promise(resolve => {
+          try {
+            const req = indexedDB.open('KarnetSecDB', 1);
+            req.onupgradeneeded = () => req.result.createObjectStore('kv');
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        });
+      }
+      async function idbGet(key) {
+        const db = await openDB();
+        if (!db) return null;
+        return new Promise(res => {
+          try {
+            const tx = db.transaction('kv', 'readonly');
+            const r = tx.objectStore('kv').get(key);
+            r.onsuccess = () => res(r.result ?? null);
+            r.onerror = () => res(null);
+          } catch { res(null); }
+        });
+      }
+      async function idbSet(key, val) {
+        const db = await openDB();
+        if (!db) return;
+        return new Promise(res => {
+          try {
+            const tx = db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(val, key);
+            tx.oncomplete = () => res();
+            tx.onerror = () => res();
+          } catch { res(); }
+        });
+      }
+      async function readDual(key) {
+        const ls = lsGet('kh_' + key);
+        const idb = await idbGet(key);
+        const val = ls || idb;
+        if (val && !ls) lsSet('kh_' + key, val);
+        if (val && !idb) await idbSet(key, val);
+        return val;
+      }
+      async function writeDual(key, val) {
+        lsSet('kh_' + key, String(val));
+        await idbSet(key, String(val));
+      }
+
+      async function getDeviceId() {
+        let id = await readDual('device_id');
+        if (!id) {
+          const rnd = new Uint8Array(6);
+          crypto.getRandomValues(rnd);
+          const hex = Array.from(rnd, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+          id = `KH-${hex.slice(0,4)}-${hex.slice(4,8)}-${hex.slice(8,12)}`;
+          await writeDual('device_id', id);
+        }
+        return id;
+      }
+
+      async function checkClockIntegrity() {
+        const now = Date.now();
+        const prev = Number(await readDual('last_seen')) || 0;
+        if (prev && now < prev - (2 * 60 * 60 * 1000)) {
+          return false;
+        }
+        if (now > prev) await writeDual('last_seen', now);
+        return true;
+      }
+
+      function verifyToken(token, deviceId) {
+        try {
+          const clean = String(token || '').replace(/[\s*]+/g, '');
+          if (!clean.startsWith('KH1-')) return { valid: false };
+          const bytes = fromBase64Url(clean.slice(4));
+          if (bytes.length !== 72) return { valid: false };
+
+          const expStr = String.fromCharCode(...bytes.slice(0, 8));
+          if (!/^\d{8}$/.test(expStr)) return { valid: false };
+
+          const r = bytesToBigInt(bytes.slice(8, 40));
+          const s = bytesToBigInt(bytes.slice(40, 72));
+          if (r < 1n || r >= N || s < 1n || s >= N) return { valid: false };
+
+          const pub = [BigInt('0x' + PUB_X), BigInt('0x' + PUB_Y)];
+          const z = BigInt('0x' + sha256Hex(`${deviceId}|${expStr}`));
+          const w = inv(s, N);
+          const u1 = mod(z * w, N);
+          const u2 = mod(r * w, N);
+          const X = pointAdd(pointMul(u1, [Gx, Gy]), pointMul(u2, pub));
+          if (!X || (X[0] % N) !== r) return { valid: false };
+
+          const d = new Date();
+          const todayNum = Number(
+            d.getFullYear().toString() +
+            String(d.getMonth() + 1).padStart(2, '0') +
+            String(d.getDate()).padStart(2, '0')
+          );
+          const isLifetime = expStr === '99991231';
+          const expired = !isLifetime && todayNum > Number(expStr);
+          const expiryFormatted = isLifetime
+            ? 'مدى الحياة'
+            : `${expStr.slice(6,8)}/${expStr.slice(4,6)}/${expStr.slice(0,4)}`;
+
+          return { valid: true, expired, isLifetime, expStr, expiryFormatted, clean };
+        } catch {
+          return { valid: false };
+        }
+      }
+
+      async function checkStatus() {
+        const deviceId = await getDeviceId();
+        const clockOk = await checkClockIntegrity();
+        if (!clockOk) return { isPro: false, deviceId, reason: 'CLOCK_TAMPERED' };
+
+        const savedKey = await readDual('license_key');
+        if (!savedKey) return { isPro: false, deviceId, reason: 'NOT_ACTIVATED' };
+
+        const res = verifyToken(savedKey, deviceId);
+        if (!res.valid) return { isPro: false, deviceId, reason: 'INVALID_KEY' };
+        if (res.expired) {
+          return { isPro: false, deviceId, reason: 'EXPIRED', isLifetime: false, expStr: res.expStr, expiryFormatted: res.expiryFormatted };
+        }
+
+        return { isPro: true, deviceId, reason: 'OK', isLifetime: res.isLifetime, expStr: res.expStr, expiryFormatted: res.expiryFormatted };
+      }
+
+      async function activate(code) {
+        const deviceId = await getDeviceId();
+        const clockOk = await checkClockIntegrity();
+        if (!clockOk) return { ok: false, reason: 'CLOCK_TAMPERED' };
+
+        const res = verifyToken(code, deviceId);
+        if (!res.valid) return { ok: false, reason: 'INVALID_KEY' };
+        if (res.expired) return { ok: false, reason: 'EXPIRED', expiryFormatted: res.expiryFormatted };
+
+        await writeDual('license_key', res.clean);
+        return { ok: true, isLifetime: res.isLifetime, expStr: res.expStr, expiryFormatted: res.expiryFormatted };
+      }
+
+      return { getDeviceId, checkStatus, activate };
+    })();
+
     const STORAGE_KEY = 'karni_el_hanout_v2';
-    const DEVICE_ID_KEY = 'karni_device_id_v1';
     const FREE_CLIENT_LIMIT = 5;
     const OWNER_WHATSAPP = '212619215027';
     const OWNER_EMAIL = 'khalidvskhalid01@gmail.com';
 
-    const LICENSE_SECRET = 'KH-MAROC-2026-KHALID-#9184-PRO!';
-    const KEY_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-    const EPOCH_2026 = Date.UTC(2026, 0, 1);
-
-    function normalizeDeviceId(raw) {
-      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    }
-
-    function computeLicenseSig(deviceId, payload4) {
-      const cleanId = normalizeDeviceId(deviceId);
-      const input = cleanId + '|' + payload4.toUpperCase() + '|' + LICENSE_SECRET;
-      let h1 = 0x811c9dc5 >>> 0;
-      let h2 = 0x9e3779b9 >>> 0;
-      for (let round = 0; round < 3; round++) {
-        for (let i = 0; i < input.length; i++) {
-          const c = input.charCodeAt(i);
-          h1 ^= (c + round * 31) & 0xff;
-          h1 = Math.imul(h1, 0x01000193) >>> 0;
-          h2 ^= ((c << 3) ^ (i + round * 17)) & 0xff;
-          h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
-          h2 = ((h2 << 13) | (h2 >>> 19)) >>> 0;
-        }
-        h1 ^= h1 >>> 16; h1 = Math.imul(h1, 0x7feb352d) >>> 0; h1 ^= h1 >>> 15;
-        h2 ^= h2 >>> 13; h2 = Math.imul(h2, 0xc2b2ae35) >>> 0; h2 ^= h2 >>> 16;
-      }
-      let sig = '';
-      let v1 = h1 >>> 0;
-      let v2 = h2 >>> 0;
-      for (let i = 0; i < 4; i++) {
-        sig += KEY_ALPHABET[v1 & 31];
-        v1 = (v1 >>> 5) ^ ((h2 >>> (i * 4)) & 31);
-      }
-      for (let i = 0; i < 4; i++) {
-        sig += KEY_ALPHABET[v2 & 31];
-        v2 = (v2 >>> 5) ^ ((h1 >>> (i * 4)) & 31);
-      }
-      return sig;
-    }
-
-    function verifyActivationCode(deviceId, rawCode) {
-      const clean = String(rawCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (clean.length !== 12) return { valid: false, reason: 'format' };
-      const payload = clean.slice(0, 4);
-      const sig = clean.slice(4, 12);
-      const expected = computeLicenseSig(deviceId, payload);
-      if (sig !== expected) return { valid: false, reason: 'mismatch' };
-      const plan = payload[0];
-      if (plan === 'L' && payload.slice(1) === '000') {
-        return { valid: true, type: 'lifetime', expiresAt: null, code: clean.slice(0,4)+'-'+clean.slice(4,8)+'-'+clean.slice(8,12) };
-      }
-      if (plan === 'T') {
-        const days = parseInt(payload.slice(1, 4), 36);
-        if (isNaN(days) || days <= 0) return { valid: false, reason: 'format' };
-        const expiresAt = EPOCH_2026 + days * 86400000 + 86399999;
-        if (Date.now() > expiresAt) return { valid: false, reason: 'expired', expiresAt };
-        return { valid: true, type: 'timed', expiresAt, code: clean.slice(0,4)+'-'+clean.slice(4,8)+'-'+clean.slice(8,12) };
-      }
-      return { valid: false, reason: 'format' };
-    }
-
-
-    function getOrCreateDeviceId() {
-      let id = localStorage.getItem(DEVICE_ID_KEY);
-      if (id && /^KH-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/.test(id)) return id;
-      let s1 = '', s2 = '';
-      for (let i = 0; i < 4; i++) {
-        s1 += KEY_ALPHABET[Math.floor(Math.random() * KEY_ALPHABET.length)];
-        s2 += KEY_ALPHABET[Math.floor(Math.random() * KEY_ALPHABET.length)];
-      }
-      id = 'KH-' + s1 + '-' + s2;
-      localStorage.setItem(DEVICE_ID_KEY, id);
-      return id;
-    }
-
-    const DEVICE_ID = getOrCreateDeviceId();
+    let DEVICE_ID = 'KH-....';
+    let licenseCache = { isPro: false, deviceId: '', reason: 'NOT_ACTIVATED', isLifetime: false, expStr: '', expiryFormatted: '' };
     let state = loadState();
     let currentFilter = 'all';
     let activeClientId = null;
@@ -1152,16 +1327,18 @@
         trialBannerText: (n, lim) => `النسخة التجريبية: ${n} / ${lim} زبناء`,
         trialBannerFull: (lim) => `وصلتي للحد المجاني (${lim} زبناء) — فعّل النسخة الكاملة`,
         trialBannerExpired: 'انتهت مدة التفعيل — يرجى التجديد لإضافة زبناء جدد',
+        trialBannerClock: '⚠️ تاريخ الهاتف غير مضبوط — قاد الساعة للاستمرار',
         trialBannerBtn: 'تفعيل الآن',
         actTitle: '🔑 تفعيل النسخة الكاملة',
         actDescTrial: `النسخة المجانية كتسمح بتسجيل حتى لـ 5 زبناء فقط. باش تفتح عدد لا محدود من الزبناء، صيفط لينا رقم الجهاز ديالك فـ الواتساب وغادي تاخد كود التفعيل فـ الحين.`,
         actDescActiveLife: '✅ التطبيق مفعّل بنجاح (مدى الحياة) — تقدر تزيد عدد لا محدود من الزبناء!',
         actDescActiveTimed: (d) => `✅ التطبيق مفعّل بنجاح حتى تاريخ: ${d}`,
         actDescExpired: '⚠️ انتهت صلاحية كود التفعيل القديم. تواصل معنا عبر الواتساب باش تجدّد الاشتراك بسهولة.',
+        actDescClock: '⚠️ تاريخ أو ساعة الهاتف غير مضبوطة. قاد التاريخ الصحيح فـ إعدادات الهاتف باش يرجع التطبيق خدام.',
         lblDeviceId: 'رقم جهازك الخاص (Device ID):',
         btnCopy: '📋 نسخ',
         btnRequestCodeWa: '💬 اطلب كود التفعيل عبر الواتساب',
-        lblActivationCode: 'عندك كود التفعيل؟ أدخلو هنا:',
+        lblActivationCode: 'عندك كود التفعيل؟ لصّقو هنا (KH1-...):',
         btnApplyCode: '🔓 تفعيل التطبيق الآن',
         actContactHeader: '📞 معلومات التواصل والدعم الفني',
         lblContactWa: 'الواتساب / الهاتف:',
@@ -1170,10 +1347,12 @@
         licenseSumLife: () => `✅ نسخة مفعّلة مدى الحياة • رقم الجهاز: ${DEVICE_ID}`,
         licenseSumTimed: (d) => `✅ نسخة مفعّلة حتى ${d} • رقم الجهاز: ${DEVICE_ID}`,
         licenseSumExpired: () => `⚠️ انتهت مدة الاشتراك • رقم الجهاز: ${DEVICE_ID}`,
+        licenseSumClock: () => `⚠️ تاريخ الهاتف غير مضبوط • رقم الجهاز: ${DEVICE_ID}`,
         tCopied: 'تم نسخ رقم الجهاز ✓',
         tActivated: '🎉 مبروك! تم تفعيل النسخة الكاملة بنجاح',
         tCodeBad: '❌ كود التفعيل غير صحيح أو خاص بجهاز آخر',
         tCodeExpired: '⚠️ هذا الكود منتهي الصلاحية، اطلب كود جديد',
+        tClockTampered: '⚠️ تاريخ الهاتف غير مضبوط، قاد الساعة وعاود جرب',
         tLimitImport: 'النسخة المجانية كتقبل 5 زبناء كحد أقصى — فعّل التطبيق لاسترجاع الملف كامل',
         waActivationMsg: (shop, id) =>
           `السلام عليكم، بغيت نفعّل تطبيق *كارني الحانوت*.\n🏪 اسم الحانوت: ${shop}\n📱 رقم الجهاز (Device ID): *${id}*`,
@@ -1276,16 +1455,18 @@
         trialBannerText: (n, lim) => `Version d'essai : ${n} / ${lim} clients`,
         trialBannerFull: (lim) => `Limite gratuite atteinte (${lim} clients) — Activez PRO`,
         trialBannerExpired: 'Licence expirée — Renouvelez pour ajouter des clients',
+        trialBannerClock: "⚠️ Date du téléphone incorrecte — Réglez l'heure pour continuer",
         trialBannerBtn: 'Activer',
         actTitle: '🔑 Activer la version complète',
         actDescTrial: `La version gratuite est limitée à 5 clients. Pour débloquer un nombre illimité de clients, envoyez votre ID appareil sur WhatsApp pour recevoir votre code d'activation.`,
         actDescActiveLife: '✅ Application activée (À vie) — Clients illimités débloqués !',
         actDescActiveTimed: (d) => `✅ Application activée jusqu'au : ${d}`,
         actDescExpired: '⚠️ Votre licence a expiré. Contactez-nous sur WhatsApp pour la renouveler.',
+        actDescClock: "⚠️ Un décalage d'horloge a été détecté. Réglez la date et l'heure correctes sur votre téléphone.",
         lblDeviceId: 'Votre ID appareil (Device ID) :',
         btnCopy: '📋 Copier',
         btnRequestCodeWa: '💬 Demander le code sur WhatsApp',
-        lblActivationCode: "Vous avez un code d'activation ? Entrez-le ici :",
+        lblActivationCode: "Vous avez un code d'activation ? Collez-le ici (KH1-...) :",
         btnApplyCode: "🔓 Activer l'application",
         actContactHeader: '📞 Contact & Support Technique',
         lblContactWa: 'WhatsApp / Tél :',
@@ -1294,10 +1475,12 @@
         licenseSumLife: () => `✅ Version PRO (À vie) • ID : ${DEVICE_ID}`,
         licenseSumTimed: (d) => `✅ Version PRO jusqu'au ${d} • ID : ${DEVICE_ID}`,
         licenseSumExpired: () => `⚠️ Licence expirée • ID : ${DEVICE_ID}`,
+        licenseSumClock: () => `⚠️ Horloge incorrecte • ID : ${DEVICE_ID}`,
         tCopied: 'ID appareil copié ✓',
         tActivated: '🎉 Félicitations ! Version complète activée',
         tCodeBad: '❌ Code invalide ou lié à un autre téléphone',
         tCodeExpired: '⚠️ Ce code a expiré, demandez un nouveau code',
+        tClockTampered: "⚠️ Date/heure incorrecte, réglez votre téléphone et réessayez",
         tLimitImport: 'Limite gratuite (5 clients) — Activez PRO pour restaurer tout le fichier',
         waActivationMsg: (shop, id) =>
           `Bonjour, je souhaite activer l'application *Karni El Hanout*.\n🏪 Magasin : ${shop}\n📱 ID Appareil (Device ID) : *${id}*`,
@@ -1349,20 +1532,31 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    async function refreshLicenseStatus() {
+      licenseCache = await KarnetLicense.checkStatus();
+      DEVICE_ID = licenseCache.deviceId;
+      return licenseCache;
+    }
+
     function getLicenseStatus() {
-      if (!state.licenseCode) return { status: 'trial' };
-      const res = verifyActivationCode(DEVICE_ID, state.licenseCode);
-      if (res.valid) {
-        return { status: 'active', type: res.type, expiresAt: res.expiresAt, code: res.code };
+      if (licenseCache.isPro) {
+        return {
+          status: 'active',
+          type: licenseCache.isLifetime ? 'lifetime' : 'timed',
+          expiryFormatted: licenseCache.expiryFormatted
+        };
       }
-      if (res.reason === 'expired') {
-        return { status: 'expired', expiresAt: res.expiresAt };
+      if (licenseCache.reason === 'CLOCK_TAMPERED') {
+        return { status: 'clock' };
+      }
+      if (licenseCache.reason === 'EXPIRED') {
+        return { status: 'expired', expiryFormatted: licenseCache.expiryFormatted };
       }
       return { status: 'trial' };
     }
 
     function isProActive() {
-      return getLicenseStatus().status === 'active';
+      return Boolean(licenseCache.isPro);
     }
 
     function fmtNum(n) {
@@ -1425,6 +1619,13 @@
         proBtn.classList.remove('pro-btn');
         proBtn.classList.add('pro-active');
         banner.classList.add('hidden');
+      } else if (lic.status === 'clock') {
+        proBtn.textContent = t('proBadgeTrial');
+        proBtn.classList.add('pro-btn');
+        proBtn.classList.remove('pro-active');
+        banner.classList.remove('hidden');
+        banner.classList.add('expired');
+        bannerText.textContent = t('trialBannerClock');
       } else if (lic.status === 'expired') {
         proBtn.textContent = t('proBadgeTrial');
         proBtn.classList.add('pro-btn');
@@ -1640,7 +1841,8 @@
     function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
     // Activation Modal Functions
-    function openActivationModal() {
+    async function openActivationModal() {
+      await refreshLicenseStatus();
       document.getElementById('actDeviceIdVal').textContent = DEVICE_ID;
       document.getElementById('activationCodeInput').value = '';
       const lic = getLicenseStatus();
@@ -1653,7 +1855,12 @@
         card.style.color = '#166534';
         desc.textContent = lic.type === 'lifetime'
           ? t('actDescActiveLife')
-          : t('actDescActiveTimed')(fmtShortDate(lic.expiresAt));
+          : t('actDescActiveTimed')(lic.expiryFormatted);
+      } else if (lic.status === 'clock') {
+        card.style.background = 'var(--danger-bg)';
+        card.style.borderColor = '#fecaca';
+        card.style.color = 'var(--danger)';
+        desc.textContent = t('actDescClock');
       } else if (lic.status === 'expired') {
         card.style.background = 'var(--danger-bg)';
         card.style.borderColor = '#fecaca';
@@ -1692,29 +1899,25 @@
       window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function formatCodeInput(el) {
-      const raw = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-      const parts = raw.match(/.{1,4}/g) || [];
-      el.value = parts.join('-');
-    }
-
-    function applyActivationCode() {
+    async function applyActivationCode() {
       const raw = document.getElementById('activationCodeInput').value.trim();
-      const res = verifyActivationCode(DEVICE_ID, raw);
-      if (res.valid) {
-        state.licenseCode = res.code;
-        persist();
+      const res = await KarnetLicense.activate(raw);
+      if (res.ok) {
+        await refreshLicenseStatus();
         closeModal('activationModal');
         render();
         showToast(t('tActivated'));
-      } else if (res.reason === 'expired') {
+      } else if (res.reason === 'CLOCK_TAMPERED') {
+        showToast(t('tClockTampered'));
+      } else if (res.reason === 'EXPIRED') {
         showToast(t('tCodeExpired'));
       } else {
         showToast(t('tCodeBad'));
       }
     }
 
-    function openClientModal(clientId = null) {
+    async function openClientModal(clientId = null) {
+      await refreshLicenseStatus();
       // Enforce 5-client lock on NEW client creation
       if (!clientId && !isProActive() && state.clients.length >= FREE_CLIENT_LIMIT) {
         openActivationModal();
@@ -1739,7 +1942,8 @@
       setTimeout(() => document.getElementById('clientNameInput').focus(), 120);
     }
 
-    function saveClient() {
+    async function saveClient() {
+      await refreshLicenseStatus();
       const id = document.getElementById('editClientId').value;
       if (!id && !isProActive() && state.clients.length >= FREE_CLIENT_LIMIT) {
         closeModal('clientModal');
@@ -1930,7 +2134,8 @@
       window.open(url, '_blank');
     }
 
-    function openSettings() {
+    async function openSettings() {
+      await refreshLicenseStatus();
       document.getElementById('shopNameInput').value = state.shopName || '';
       document.getElementById('pinInput').value = '';
       const lic = getLicenseStatus();
@@ -1939,7 +2144,10 @@
         sumEl.style.color = 'var(--success)';
         sumEl.textContent = lic.type === 'lifetime'
           ? t('licenseSumLife')()
-          : t('licenseSumTimed')(fmtShortDate(lic.expiresAt));
+          : t('licenseSumTimed')(lic.expiryFormatted);
+      } else if (lic.status === 'clock') {
+        sumEl.style.color = 'var(--danger)';
+        sumEl.textContent = t('licenseSumClock')();
       } else if (lic.status === 'expired') {
         sumEl.style.color = 'var(--danger)';
         sumEl.textContent = t('licenseSumExpired')();
@@ -1990,8 +2198,9 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
+          await refreshLicenseStatus();
           const data = JSON.parse(reader.result);
           if (!Array.isArray(data.clients)) throw new Error('bad');
           if (!isProActive() && data.clients.length > FREE_CLIENT_LIMIT) {
@@ -2060,7 +2269,8 @@
       });
     }
 
-    function loadDemoData() {
+    async function loadDemoData() {
+      await refreshLicenseStatus();
       if (!isProActive() && state.clients.length >= FREE_CLIENT_LIMIT) {
         closeModal('settingsModal');
         openActivationModal();
@@ -2143,10 +2353,13 @@
     }
 
     // Init
-    applyLanguage();
-    if (state.pin) {
-      document.getElementById('pinOverlay').classList.add('show');
-    }
+    (async function initApp() {
+      await refreshLicenseStatus();
+      applyLanguage();
+      if (state.pin) {
+        document.getElementById('pinOverlay').classList.add('show');
+      }
+    })();
   </script>
 </body>
 </html>
