@@ -1,4 +1,4 @@
-const CACHE_NAME = 'karni-el-hanout-v2';
+const CACHE_NAME = 'karni-el-hanout-v3';
 const ASSETS = [
   './',
   './index.html',

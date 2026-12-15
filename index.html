@@ -17,6 +17,7 @@
       --primary-dark: #115e59;
       --primary-light: #ccfbf1;
       --accent: #f59e0b;
+      --accent-bg: #fffbeb;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --success: #16a34a;
@@ -125,6 +126,16 @@
       justify-content: center;
       gap: 4px;
     }
+    .icon-btn.pro-btn {
+      background: rgba(245, 158, 11, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+    }
+    .icon-btn.pro-active {
+      background: rgba(34, 197, 94, 0.25);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #dcfce7;
+    }
     .icon-btn:active { transform: scale(0.95); }
     .install-banner {
       max-width: 720px;
@@ -158,6 +169,40 @@
       margin: 0 auto;
       padding: 14px;
     }
+
+    /* Trial Banner */
+    .trial-banner {
+      background: var(--accent-bg);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .trial-banner.expired {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .trial-banner.hidden { display: none; }
+    .trial-cta {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .trial-banner.expired .trial-cta { background: var(--danger); }
 
     /* Summary Grid */
     .summary-grid {
@@ -316,16 +361,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
+      text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
     .btn-credit { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .btn-pay { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
     .btn-wa { background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 10px 13px; }
+    .btn-wa-solid { background: #16a34a; color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-ghost { background: #f1f5f9; color: var(--text); }
+    .btn-ghost { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
 
     /* Empty State */
     .empty-state {
@@ -367,7 +415,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -433,6 +481,14 @@
       text-align: center;
       letter-spacing: 1px;
     }
+    .code-input {
+      font-size: 20px !important;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      direction: ltr;
+    }
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -450,6 +506,51 @@
       cursor: pointer;
     }
     .preset-btn:active { background: var(--primary-light); }
+
+    /* Activation Box */
+    .device-id-box {
+      background: #f0fdfa;
+      border: 1.5px dashed var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .device-id-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+      direction: ltr;
+    }
+    .contact-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-link {
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-decoration: none;
+      direction: ltr;
+      display: inline-block;
+    }
 
     /* History list */
     .tx-list {
@@ -564,9 +665,23 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+      padding: 10px;
+    }
+    .app-footer a {
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     /* Print */
     @media print {
-      .topbar, .search-box, .controls-row, .card-actions, .fab, .modal-backdrop, .toast, .pin-overlay {
+      .topbar, .trial-banner, .search-box, .controls-row, .card-actions, .fab, .modal-backdrop, .toast, .pin-overlay, .app-footer {
         display: none !important;
       }
       body { background: #fff; padding: 0; }
@@ -617,6 +732,7 @@
         </div>
       </div>
       <div class="top-actions">
+        <button class="icon-btn pro-btn" id="proStatusBtn" onclick="openActivationModal()">🔑 PRO</button>
         <button class="icon-btn" id="langToggleBtn" onclick="toggleLang()">FR</button>
         <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
       </div>
@@ -629,6 +745,11 @@
 
   <!-- Main Content -->
   <main class="container">
+    <div id="trialBanner" class="trial-banner">
+      <span id="trialBannerText">النسخة التجريبية: 0 / 5 زبناء</span>
+      <button class="trial-cta" id="trialBannerBtn" onclick="openActivationModal()">تفعيل النسخة الكاملة</button>
+    </div>
+
     <section class="summary-grid">
       <div class="stat-card">
         <div class="stat-label" id="lblTotalDebt">إجمالي الكريدي</div>
@@ -660,6 +781,13 @@
     </div>
 
     <section id="clientList" class="client-list"></section>
+
+    <footer class="app-footer">
+      <span id="footerSupportText">الدعم الفني والتفعيل:</span>
+      <a href="https://wa.me/212619215027" target="_blank" style="direction:ltr;display:inline-block;">+212 619 215 027</a>
+      •
+      <a href="mailto:khalidvskhalid01@gmail.com">khalidvskhalid01@gmail.com</a>
+    </footer>
   </main>
 
   <!-- Add Client FAB -->
@@ -667,6 +795,48 @@
     <span>＋</span>
     <span id="fabText">زبون جديد</span>
   </button>
+
+  <!-- Activation / License Modal -->
+  <div id="activationModal" class="modal-backdrop" onclick="backdropClose(event, 'activationModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="actTitle">🔑 تفعيل النسخة الكاملة</h2>
+        <button class="close-btn" onclick="closeModal('activationModal')">×</button>
+      </div>
+
+      <div id="actStatusCard" style="background:var(--accent-bg);border:1px solid #fde68a;border-radius:14px;padding:12px;margin-bottom:14px;font-size:13px;color:#92400e;">
+        <div id="actDesc">وصلتي للحد المجاني (5 زبناء). باش تزيد عدد لا محدود من الزبناء، صيفط لينا رقم الجهاز ديالك فـ الواتساب وغادي تاخد كود التفعيل فـ الحين.</div>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;" id="lblDeviceId">رقم جهازك الخاص (Device ID):</div>
+      <div class="device-id-box">
+        <div class="device-id-code" id="actDeviceIdVal">KH-0000-0000</div>
+        <button class="btn btn-primary" style="padding:8px 12px;font-size:12px;" id="btnCopyDeviceId" onclick="copyDeviceId()">📋 نسخ</button>
+      </div>
+
+      <button class="btn btn-wa-solid" style="width:100%;padding:13px;font-size:15px;margin-bottom:14px;" id="btnRequestCodeWa" onclick="requestActivationViaWa()">
+        💬 اطلب كود التفعيل عبر الواتساب
+      </button>
+
+      <div class="field">
+        <label id="lblActivationCode">عندك كود التفعيل؟ أدخلو هنا:</label>
+        <input type="text" id="activationCodeInput" class="code-input" maxlength="14" placeholder="XXXX-XXXX-XXXX" oninput="formatCodeInput(this)">
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;" id="btnApplyCode" onclick="applyActivationCode()">🔓 تفعيل التطبيق الآن</button>
+
+      <div class="contact-card">
+        <div style="font-weight:800;color:var(--text);margin-bottom:6px;" id="actContactHeader">📞 معلومات التواصل والدعم الفني</div>
+        <div class="contact-row">
+          <span id="lblContactWa">الواتساب / الهاتف:</span>
+          <a class="contact-link" href="https://wa.me/212619215027" target="_blank">+212 619 215 027</a>
+        </div>
+        <div class="contact-row">
+          <span id="lblContactEmail">البريد الإلكتروني:</span>
+          <a class="contact-link" href="mailto:khalidvskhalid01@gmail.com">khalidvskhalid01@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Add / Edit Client Modal -->
   <div id="clientModal" class="modal-backdrop" onclick="backdropClose(event, 'clientModal')">
@@ -760,6 +930,14 @@
       </div>
 
       <div class="settings-group">
+        <h3 id="secLicense">🔑 حالة الاشتراك والتفعيل</h3>
+        <div id="settingsLicenseSummary" style="font-size:13px;margin-bottom:10px;font-weight:700;"></div>
+        <button class="btn btn-amber" style="width:100%;" id="btnOpenActivationSettings" onclick="closeModal('settingsModal'); openActivationModal();">
+          🔑 إدخال كود التفعيل / التجديد
+        </button>
+      </div>
+
+      <div class="settings-group">
         <h3 id="secShop">🏪 معلومات الحانوت</h3>
         <div class="field" style="margin-bottom:8px;">
           <input type="text" id="shopNameInput" placeholder="اسم الحانوت">
@@ -788,6 +966,15 @@
       </div>
 
       <div class="settings-group">
+        <h3 id="secSupport">📞 تواصل معنا (الدعم والتفعيل)</h3>
+        <div class="stack-btns">
+          <a class="btn btn-wa-solid" href="https://wa.me/212619215027" target="_blank" id="btnSupportWa">💬 واتساب: +212 619 215 027</a>
+          <a class="btn btn-ghost" href="tel:+212619215027" id="btnSupportCall">📞 اتصال هاتفي: +212 619 215 027</a>
+          <a class="btn btn-ghost" href="mailto:khalidvskhalid01@gmail.com" id="btnSupportEmail">✉️ khalidvskhalid01@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="settings-group">
         <h3 id="secDemo">🧪 تجربة وإدارة البيانات</h3>
         <div class="stack-btns">
           <button class="btn btn-ghost" id="btnLoadDemo" onclick="loadDemoData()">✨ تعبئة بيانات تجريبية</button>
@@ -799,6 +986,86 @@
 
   <script>
     const STORAGE_KEY = 'karni_el_hanout_v2';
+    const DEVICE_ID_KEY = 'karni_device_id_v1';
+    const FREE_CLIENT_LIMIT = 5;
+    const OWNER_WHATSAPP = '212619215027';
+    const OWNER_EMAIL = 'khalidvskhalid01@gmail.com';
+
+    const LICENSE_SECRET = 'KH-MAROC-2026-KHALID-#9184-PRO!';
+    const KEY_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const EPOCH_2026 = Date.UTC(2026, 0, 1);
+
+    function normalizeDeviceId(raw) {
+      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function computeLicenseSig(deviceId, payload4) {
+      const cleanId = normalizeDeviceId(deviceId);
+      const input = cleanId + '|' + payload4.toUpperCase() + '|' + LICENSE_SECRET;
+      let h1 = 0x811c9dc5 >>> 0;
+      let h2 = 0x9e3779b9 >>> 0;
+      for (let round = 0; round < 3; round++) {
+        for (let i = 0; i < input.length; i++) {
+          const c = input.charCodeAt(i);
+          h1 ^= (c + round * 31) & 0xff;
+          h1 = Math.imul(h1, 0x01000193) >>> 0;
+          h2 ^= ((c << 3) ^ (i + round * 17)) & 0xff;
+          h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+          h2 = ((h2 << 13) | (h2 >>> 19)) >>> 0;
+        }
+        h1 ^= h1 >>> 16; h1 = Math.imul(h1, 0x7feb352d) >>> 0; h1 ^= h1 >>> 15;
+        h2 ^= h2 >>> 13; h2 = Math.imul(h2, 0xc2b2ae35) >>> 0; h2 ^= h2 >>> 16;
+      }
+      let sig = '';
+      let v1 = h1 >>> 0;
+      let v2 = h2 >>> 0;
+      for (let i = 0; i < 4; i++) {
+        sig += KEY_ALPHABET[v1 & 31];
+        v1 = (v1 >>> 5) ^ ((h2 >>> (i * 4)) & 31);
+      }
+      for (let i = 0; i < 4; i++) {
+        sig += KEY_ALPHABET[v2 & 31];
+        v2 = (v2 >>> 5) ^ ((h1 >>> (i * 4)) & 31);
+      }
+      return sig;
+    }
+
+    function verifyActivationCode(deviceId, rawCode) {
+      const clean = String(rawCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (clean.length !== 12) return { valid: false, reason: 'format' };
+      const payload = clean.slice(0, 4);
+      const sig = clean.slice(4, 12);
+      const expected = computeLicenseSig(deviceId, payload);
+      if (sig !== expected) return { valid: false, reason: 'mismatch' };
+      const plan = payload[0];
+      if (plan === 'L' && payload.slice(1) === '000') {
+        return { valid: true, type: 'lifetime', expiresAt: null, code: clean.slice(0,4)+'-'+clean.slice(4,8)+'-'+clean.slice(8,12) };
+      }
+      if (plan === 'T') {
+        const days = parseInt(payload.slice(1, 4), 36);
+        if (isNaN(days) || days <= 0) return { valid: false, reason: 'format' };
+        const expiresAt = EPOCH_2026 + days * 86400000 + 86399999;
+        if (Date.now() > expiresAt) return { valid: false, reason: 'expired', expiresAt };
+        return { valid: true, type: 'timed', expiresAt, code: clean.slice(0,4)+'-'+clean.slice(4,8)+'-'+clean.slice(8,12) };
+      }
+      return { valid: false, reason: 'format' };
+    }
+
+
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem(DEVICE_ID_KEY);
+      if (id && /^KH-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/.test(id)) return id;
+      let s1 = '', s2 = '';
+      for (let i = 0; i < 4; i++) {
+        s1 += KEY_ALPHABET[Math.floor(Math.random() * KEY_ALPHABET.length)];
+        s2 += KEY_ALPHABET[Math.floor(Math.random() * KEY_ALPHABET.length)];
+      }
+      id = 'KH-' + s1 + '-' + s2;
+      localStorage.setItem(DEVICE_ID_KEY, id);
+      return id;
+    }
+
+    const DEVICE_ID = getOrCreateDeviceId();
     let state = loadState();
     let currentFilter = 'all';
     let activeClientId = null;
@@ -858,6 +1125,8 @@
         txPayLabel: 'خلاص',
         initDebtNote: 'كريدي قديم',
         settingsTitle: 'الإعدادات والنسخ الاحتياطي',
+        secLicense: '🔑 حالة الاشتراك والتفعيل',
+        btnOpenActSettings: '🔑 إدخال كود التفعيل / التجديد',
         secShop: '🏪 معلومات الحانوت',
         saveShop: 'حفظ الاسم',
         secBackup: '💾 النسخ الاحتياطي (حماية الكريدي)',
@@ -868,11 +1137,46 @@
         secPin: '🔒 القفل السري (4 أرقام)',
         btnSavePin: 'تفعيل',
         btnClearPin: 'إلغاء',
+        secSupport: '📞 تواصل معنا (الدعم والتفعيل)',
+        btnSupportWa: '💬 واتساب: +212 619 215 027',
+        btnSupportCall: '📞 اتصال هاتفي: +212 619 215 027',
         secDemo: '🧪 تجربة وإدارة البيانات',
         btnLoadDemo: '✨ تعبئة بيانات تجريبية',
         btnResetAll: '🗑️ مسح جميع البيانات',
         pinTitle: 'أدخل القفل السري',
         pinWrong: 'الرقم السري خاطئ، حاول مرة أخرى',
+        footerSupport: 'الدعم الفني والتفعيل:',
+        // License & Activation strings
+        proBadgeTrial: '🔑 تفعيل',
+        proBadgeActive: '✓ مفعّل',
+        trialBannerText: (n, lim) => `النسخة التجريبية: ${n} / ${lim} زبناء`,
+        trialBannerFull: (lim) => `وصلتي للحد المجاني (${lim} زبناء) — فعّل النسخة الكاملة`,
+        trialBannerExpired: 'انتهت مدة التفعيل — يرجى التجديد لإضافة زبناء جدد',
+        trialBannerBtn: 'تفعيل الآن',
+        actTitle: '🔑 تفعيل النسخة الكاملة',
+        actDescTrial: `النسخة المجانية كتسمح بتسجيل حتى لـ 5 زبناء فقط. باش تفتح عدد لا محدود من الزبناء، صيفط لينا رقم الجهاز ديالك فـ الواتساب وغادي تاخد كود التفعيل فـ الحين.`,
+        actDescActiveLife: '✅ التطبيق مفعّل بنجاح (مدى الحياة) — تقدر تزيد عدد لا محدود من الزبناء!',
+        actDescActiveTimed: (d) => `✅ التطبيق مفعّل بنجاح حتى تاريخ: ${d}`,
+        actDescExpired: '⚠️ انتهت صلاحية كود التفعيل القديم. تواصل معنا عبر الواتساب باش تجدّد الاشتراك بسهولة.',
+        lblDeviceId: 'رقم جهازك الخاص (Device ID):',
+        btnCopy: '📋 نسخ',
+        btnRequestCodeWa: '💬 اطلب كود التفعيل عبر الواتساب',
+        lblActivationCode: 'عندك كود التفعيل؟ أدخلو هنا:',
+        btnApplyCode: '🔓 تفعيل التطبيق الآن',
+        actContactHeader: '📞 معلومات التواصل والدعم الفني',
+        lblContactWa: 'الواتساب / الهاتف:',
+        lblContactEmail: 'البريد الإلكتروني:',
+        licenseSumTrial: (n) => `النسخة التجريبية (${n} / 5 زبناء) • رقم الجهاز: ${DEVICE_ID}`,
+        licenseSumLife: () => `✅ نسخة مفعّلة مدى الحياة • رقم الجهاز: ${DEVICE_ID}`,
+        licenseSumTimed: (d) => `✅ نسخة مفعّلة حتى ${d} • رقم الجهاز: ${DEVICE_ID}`,
+        licenseSumExpired: () => `⚠️ انتهت مدة الاشتراك • رقم الجهاز: ${DEVICE_ID}`,
+        tCopied: 'تم نسخ رقم الجهاز ✓',
+        tActivated: '🎉 مبروك! تم تفعيل النسخة الكاملة بنجاح',
+        tCodeBad: '❌ كود التفعيل غير صحيح أو خاص بجهاز آخر',
+        tCodeExpired: '⚠️ هذا الكود منتهي الصلاحية، اطلب كود جديد',
+        tLimitImport: 'النسخة المجانية كتقبل 5 زبناء كحد أقصى — فعّل التطبيق لاسترجاع الملف كامل',
+        waActivationMsg: (shop, id) =>
+          `السلام عليكم، بغيت نفعّل تطبيق *كارني الحانوت*.\n🏪 اسم الحانوت: ${shop}\n📱 رقم الجهاز (Device ID): *${id}*`,
         tSaved: 'تم الحفظ بنجاح ✓',
         tDeleted: 'تم الحذف',
         tEnterName: 'عافاك اكتب اسم الزبون',
@@ -945,6 +1249,8 @@
         txPayLabel: 'Paiement',
         initDebtNote: 'Ancien solde',
         settingsTitle: 'Paramètres & Sauvegarde',
+        secLicense: '🔑 Licence & Activation',
+        btnOpenActSettings: "🔑 Entrer un code d'activation",
         secShop: '🏪 Infos du magasin',
         saveShop: 'Enregistrer le nom',
         secBackup: '💾 Sauvegarde (Sécurité)',
@@ -955,11 +1261,46 @@
         secPin: '🔒 Code PIN (4 chiffres)',
         btnSavePin: 'Activer',
         btnClearPin: 'Désactiver',
+        secSupport: '📞 Contact & Support',
+        btnSupportWa: '💬 WhatsApp : +212 619 215 027',
+        btnSupportCall: '📞 Appeler : +212 619 215 027',
         secDemo: '🧪 Démo & Données',
         btnLoadDemo: '✨ Charger données démo',
         btnResetAll: '🗑️ Effacer toutes les données',
         pinTitle: 'Entrez le code PIN',
         pinWrong: 'Code PIN incorrect, réessayez',
+        footerSupport: 'Support & Activation :',
+        // License & Activation strings
+        proBadgeTrial: '🔑 Activer',
+        proBadgeActive: '✓ PRO',
+        trialBannerText: (n, lim) => `Version d'essai : ${n} / ${lim} clients`,
+        trialBannerFull: (lim) => `Limite gratuite atteinte (${lim} clients) — Activez PRO`,
+        trialBannerExpired: 'Licence expirée — Renouvelez pour ajouter des clients',
+        trialBannerBtn: 'Activer',
+        actTitle: '🔑 Activer la version complète',
+        actDescTrial: `La version gratuite est limitée à 5 clients. Pour débloquer un nombre illimité de clients, envoyez votre ID appareil sur WhatsApp pour recevoir votre code d'activation.`,
+        actDescActiveLife: '✅ Application activée (À vie) — Clients illimités débloqués !',
+        actDescActiveTimed: (d) => `✅ Application activée jusqu'au : ${d}`,
+        actDescExpired: '⚠️ Votre licence a expiré. Contactez-nous sur WhatsApp pour la renouveler.',
+        lblDeviceId: 'Votre ID appareil (Device ID) :',
+        btnCopy: '📋 Copier',
+        btnRequestCodeWa: '💬 Demander le code sur WhatsApp',
+        lblActivationCode: "Vous avez un code d'activation ? Entrez-le ici :",
+        btnApplyCode: "🔓 Activer l'application",
+        actContactHeader: '📞 Contact & Support Technique',
+        lblContactWa: 'WhatsApp / Tél :',
+        lblContactEmail: 'Email :',
+        licenseSumTrial: (n) => `Version d'essai (${n} / 5 clients) • ID : ${DEVICE_ID}`,
+        licenseSumLife: () => `✅ Version PRO (À vie) • ID : ${DEVICE_ID}`,
+        licenseSumTimed: (d) => `✅ Version PRO jusqu'au ${d} • ID : ${DEVICE_ID}`,
+        licenseSumExpired: () => `⚠️ Licence expirée • ID : ${DEVICE_ID}`,
+        tCopied: 'ID appareil copié ✓',
+        tActivated: '🎉 Félicitations ! Version complète activée',
+        tCodeBad: '❌ Code invalide ou lié à un autre téléphone',
+        tCodeExpired: '⚠️ Ce code a expiré, demandez un nouveau code',
+        tLimitImport: 'Limite gratuite (5 clients) — Activez PRO pour restaurer tout le fichier',
+        waActivationMsg: (shop, id) =>
+          `Bonjour, je souhaite activer l'application *Karni El Hanout*.\n🏪 Magasin : ${shop}\n📱 ID Appareil (Device ID) : *${id}*`,
         tSaved: 'Enregistré avec succès ✓',
         tDeleted: 'Supprimé',
         tEnterName: 'Veuillez saisir le nom du client',
@@ -996,20 +1337,44 @@
             lang: parsed.lang || 'ar',
             shopName: parsed.shopName || '',
             pin: parsed.pin || '',
+            licenseCode: parsed.licenseCode || '',
             clients: Array.isArray(parsed.clients) ? parsed.clients : []
           };
         }
       } catch (e) {}
-      return { lang: 'ar', shopName: '', pin: '', clients: [] };
+      return { lang: 'ar', shopName: '', pin: '', licenseCode: '', clients: [] };
     }
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    function getLicenseStatus() {
+      if (!state.licenseCode) return { status: 'trial' };
+      const res = verifyActivationCode(DEVICE_ID, state.licenseCode);
+      if (res.valid) {
+        return { status: 'active', type: res.type, expiresAt: res.expiresAt, code: res.code };
+      }
+      if (res.reason === 'expired') {
+        return { status: 'expired', expiresAt: res.expiresAt };
+      }
+      return { status: 'trial' };
+    }
+
+    function isProActive() {
+      return getLicenseStatus().status === 'active';
+    }
+
     function fmtNum(n) {
       const num = Math.round((Number(n) || 0) * 100) / 100;
       return Number.isInteger(num) ? num.toString() : num.toFixed(2);
+    }
+
+    function fmtShortDate(ts) {
+      const d = new Date(ts);
+      return d.toLocaleDateString(state.lang === 'ar' ? 'ar-MA' : 'fr-FR', {
+        day: '2-digit', month: '2-digit', year: 'numeric'
+      });
     }
 
     function fmtDate(ts) {
@@ -1042,7 +1407,42 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function updateLicenseUI() {
+      const lic = getLicenseStatus();
+      const proBtn = document.getElementById('proStatusBtn');
+      const banner = document.getElementById('trialBanner');
+      const bannerText = document.getElementById('trialBannerText');
+      const bannerBtn = document.getElementById('trialBannerBtn');
+      const count = state.clients.length;
+
+      bannerBtn.textContent = t('trialBannerBtn');
+
+      if (lic.status === 'active') {
+        proBtn.textContent = t('proBadgeActive');
+        proBtn.classList.remove('pro-btn');
+        proBtn.classList.add('pro-active');
+        banner.classList.add('hidden');
+      } else if (lic.status === 'expired') {
+        proBtn.textContent = t('proBadgeTrial');
+        proBtn.classList.add('pro-btn');
+        proBtn.classList.remove('pro-active');
+        banner.classList.remove('hidden');
+        banner.classList.add('expired');
+        bannerText.textContent = t('trialBannerExpired');
+      } else {
+        proBtn.textContent = t('proBadgeTrial');
+        proBtn.classList.add('pro-btn');
+        proBtn.classList.remove('pro-active');
+        banner.classList.remove('hidden', 'expired');
+        if (count >= FREE_CLIENT_LIMIT) {
+          bannerText.textContent = t('trialBannerFull')(FREE_CLIENT_LIMIT);
+        } else {
+          bannerText.textContent = t('trialBannerText')(count, FREE_CLIENT_LIMIT);
+        }
+      }
     }
 
     function applyLanguage() {
@@ -1077,6 +1477,8 @@
       document.getElementById('detailWaBtn').textContent = t('detailWa');
       document.getElementById('lblHistory').textContent = t('lblHistory');
       document.getElementById('settingsTitle').textContent = t('settingsTitle');
+      document.getElementById('secLicense').textContent = t('secLicense');
+      document.getElementById('btnOpenActivationSettings').textContent = t('btnOpenActSettings');
       document.getElementById('secShop').textContent = t('secShop');
       document.getElementById('saveShopBtn').textContent = t('saveShop');
       document.getElementById('secBackup').textContent = t('secBackup');
@@ -1087,10 +1489,26 @@
       document.getElementById('secPin').textContent = t('secPin');
       document.getElementById('btnSavePin').textContent = t('btnSavePin');
       document.getElementById('btnClearPin').textContent = t('btnClearPin');
+      document.getElementById('secSupport').textContent = t('secSupport');
+      document.getElementById('btnSupportWa').textContent = t('btnSupportWa');
+      document.getElementById('btnSupportCall').textContent = t('btnSupportCall');
       document.getElementById('secDemo').textContent = t('secDemo');
       document.getElementById('btnLoadDemo').textContent = t('btnLoadDemo');
       document.getElementById('btnResetAll').textContent = t('btnResetAll');
       document.getElementById('pinTitle').textContent = t('pinTitle');
+      document.getElementById('footerSupportText').textContent = t('footerSupport');
+
+      // Activation modal labels
+      document.getElementById('actTitle').textContent = t('actTitle');
+      document.getElementById('lblDeviceId').textContent = t('lblDeviceId');
+      document.getElementById('btnCopyDeviceId').textContent = t('btnCopy');
+      document.getElementById('btnRequestCodeWa').textContent = t('btnRequestCodeWa');
+      document.getElementById('lblActivationCode').textContent = t('lblActivationCode');
+      document.getElementById('btnApplyCode').textContent = t('btnApplyCode');
+      document.getElementById('actContactHeader').textContent = t('actContactHeader');
+      document.getElementById('lblContactWa').textContent = t('lblContactWa');
+      document.getElementById('lblContactEmail').textContent = t('lblContactEmail');
+
       updateOnlineBadge();
       render();
     }
@@ -1122,6 +1540,8 @@
     }
 
     function render() {
+      updateLicenseUI();
+
       let totalDebt = 0;
       let owingCount = 0;
       let todayPaid = 0;
@@ -1219,7 +1639,87 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
+    // Activation Modal Functions
+    function openActivationModal() {
+      document.getElementById('actDeviceIdVal').textContent = DEVICE_ID;
+      document.getElementById('activationCodeInput').value = '';
+      const lic = getLicenseStatus();
+      const card = document.getElementById('actStatusCard');
+      const desc = document.getElementById('actDesc');
+
+      if (lic.status === 'active') {
+        card.style.background = 'var(--success-bg)';
+        card.style.borderColor = '#bbf7d0';
+        card.style.color = '#166534';
+        desc.textContent = lic.type === 'lifetime'
+          ? t('actDescActiveLife')
+          : t('actDescActiveTimed')(fmtShortDate(lic.expiresAt));
+      } else if (lic.status === 'expired') {
+        card.style.background = 'var(--danger-bg)';
+        card.style.borderColor = '#fecaca';
+        card.style.color = 'var(--danger)';
+        desc.textContent = t('actDescExpired');
+      } else {
+        card.style.background = 'var(--accent-bg)';
+        card.style.borderColor = '#fde68a';
+        card.style.color = '#92400e';
+        desc.textContent = t('actDescTrial');
+      }
+      openModal('activationModal');
+    }
+
+    function copyDeviceId() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(DEVICE_ID).then(() => showToast(t('tCopied'))).catch(() => fallbackCopy(DEVICE_ID));
+      } else {
+        fallbackCopy(DEVICE_ID);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(t('tCopied'));
+    }
+
+    function requestActivationViaWa() {
+      const shop = state.shopName || t('defaultShop');
+      const msg = t('waActivationMsg')(shop, DEVICE_ID);
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function formatCodeInput(el) {
+      const raw = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+      const parts = raw.match(/.{1,4}/g) || [];
+      el.value = parts.join('-');
+    }
+
+    function applyActivationCode() {
+      const raw = document.getElementById('activationCodeInput').value.trim();
+      const res = verifyActivationCode(DEVICE_ID, raw);
+      if (res.valid) {
+        state.licenseCode = res.code;
+        persist();
+        closeModal('activationModal');
+        render();
+        showToast(t('tActivated'));
+      } else if (res.reason === 'expired') {
+        showToast(t('tCodeExpired'));
+      } else {
+        showToast(t('tCodeBad'));
+      }
+    }
+
     function openClientModal(clientId = null) {
+      // Enforce 5-client lock on NEW client creation
+      if (!clientId && !isProActive() && state.clients.length >= FREE_CLIENT_LIMIT) {
+        openActivationModal();
+        return;
+      }
       document.getElementById('editClientId').value = clientId || '';
       if (clientId) {
         const c = state.clients.find(x => x.id === clientId);
@@ -1241,6 +1741,11 @@
 
     function saveClient() {
       const id = document.getElementById('editClientId').value;
+      if (!id && !isProActive() && state.clients.length >= FREE_CLIENT_LIMIT) {
+        closeModal('clientModal');
+        openActivationModal();
+        return;
+      }
       const name = document.getElementById('clientNameInput').value.trim();
       const phone = document.getElementById('clientPhoneInput').value.trim();
       const initDebt = parseFloat(document.getElementById('clientInitDebtInput').value) || 0;
@@ -1428,6 +1933,20 @@
     function openSettings() {
       document.getElementById('shopNameInput').value = state.shopName || '';
       document.getElementById('pinInput').value = '';
+      const lic = getLicenseStatus();
+      const sumEl = document.getElementById('settingsLicenseSummary');
+      if (lic.status === 'active') {
+        sumEl.style.color = 'var(--success)';
+        sumEl.textContent = lic.type === 'lifetime'
+          ? t('licenseSumLife')()
+          : t('licenseSumTimed')(fmtShortDate(lic.expiresAt));
+      } else if (lic.status === 'expired') {
+        sumEl.style.color = 'var(--danger)';
+        sumEl.textContent = t('licenseSumExpired')();
+      } else {
+        sumEl.style.color = '#92400e';
+        sumEl.textContent = t('licenseSumTrial')(state.clients.length);
+      }
       openModal('settingsModal');
     }
 
@@ -1451,7 +1970,13 @@
     }
 
     function exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const exportPayload = {
+        shopName: state.shopName,
+        lang: state.lang,
+        clients: state.clients,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1469,6 +1994,12 @@
         try {
           const data = JSON.parse(reader.result);
           if (!Array.isArray(data.clients)) throw new Error('bad');
+          if (!isProActive() && data.clients.length > FREE_CLIENT_LIMIT) {
+            showToast(t('tLimitImport'));
+            closeModal('settingsModal');
+            openActivationModal();
+            return;
+          }
           state.clients = data.clients;
           if (data.shopName !== undefined) state.shopName = data.shopName;
           persist();
@@ -1530,10 +2061,15 @@
     }
 
     function loadDemoData() {
+      if (!isProActive() && state.clients.length >= FREE_CLIENT_LIMIT) {
+        closeModal('settingsModal');
+        openActivationModal();
+        return;
+      }
       const now = Date.now();
       const demo = [
         {
-          id: 'demo_1',
+          id: 'demo_1_' + now,
           name: state.lang === 'ar' ? 'سي محمد مول الطاكسي' : 'Mohammed Taxi',
           phone: '0612345678',
           createdAt: now - 86400000 * 3,
@@ -1544,7 +2080,7 @@
           ]
         },
         {
-          id: 'demo_2',
+          id: 'demo_2_' + now,
           name: state.lang === 'ar' ? 'الحاجة فاطمة (دار 14)' : 'Hajja Fatima (N°14)',
           phone: '0661987654',
           createdAt: now - 86400000 * 5,
@@ -1553,7 +2089,7 @@
           ]
         },
         {
-          id: 'demo_3',
+          id: 'demo_3_' + now,
           name: state.lang === 'ar' ? 'يوسف الميكانيكي' : 'Youssef Mécanicien',
           phone: '0701122334',
           createdAt: now - 86400000 * 1,
@@ -1563,7 +2099,8 @@
           ]
         }
       ];
-      state.clients = [...demo, ...state.clients];
+      const allowedToAdd = isProActive() ? demo.length : Math.max(0, FREE_CLIENT_LIMIT - state.clients.length);
+      state.clients = [...demo.slice(0, allowedToAdd), ...state.clients];
       persist();
       closeModal('settingsModal');
       render();
