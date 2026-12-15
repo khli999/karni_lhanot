@@ -849,7 +849,8 @@
       <input type="hidden" id="editClientId">
       <div class="field">
         <label id="lblClientName">اسم الزبون *</label>
-        <input type="text" id="clientNameInput" placeholder="مثلاً: سي محمد مول الطاكسي">
+        <input type="text" id="clientNameInput" placeholder="مثلاً: سي محمد مول الطاكسي" oninput="checkDuplicateNameUI()">
+        <div id="clientNameDupWarn" style="display:none;color:var(--danger);font-size:12px;font-weight:700;margin-top:5px;"></div>
       </div>
       <div class="field">
         <label id="lblClientPhone">رقم الهاتف (واتساب)</label>
@@ -1359,6 +1360,7 @@
         tSaved: 'تم الحفظ بنجاح ✓',
         tDeleted: 'تم الحذف',
         tEnterName: 'عافاك اكتب اسم الزبون',
+        tDupName: '⚠️ هاد الاسم كاين ديجا فـ الكارني! بدّلو أو زيد لقب باش ما يتخلطوش',
         tValidAmount: 'عافاك أدخل مبلغ صحيح أكبر من 0',
         tPin4: 'الرقم السري خاصو يكون فيه 4 أرقام',
         tPinSet: 'تم تفعيل القفل السري 🔒',
@@ -1487,6 +1489,7 @@
         tSaved: 'Enregistré avec succès ✓',
         tDeleted: 'Supprimé',
         tEnterName: 'Veuillez saisir le nom du client',
+        tDupName: '⚠️ Ce nom existe déjà ! Modifiez-le ou ajoutez un surnom pour éviter la confusion',
         tValidAmount: 'Veuillez saisir un montant supérieur à 0',
         tPin4: 'Le code PIN doit contenir 4 chiffres',
         tPinSet: 'Code PIN activé 🔒',
@@ -1916,6 +1919,40 @@
       }
     }
 
+    function normalizeClientName(name) {
+      return String(name || '')
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .toLowerCase();
+    }
+
+    function findDuplicateClient(name, excludeId = '') {
+      const norm = normalizeClientName(name);
+      if (!norm) return null;
+      return state.clients.find(c => c.id !== excludeId && normalizeClientName(c.name) === norm) || null;
+    }
+
+    function checkDuplicateNameUI() {
+      const input = document.getElementById('clientNameInput');
+      const warn = document.getElementById('clientNameDupWarn');
+      const id = document.getElementById('editClientId').value;
+      const dup = findDuplicateClient(input.value, id);
+      if (dup) {
+        warn.textContent = t('tDupName');
+        warn.style.display = 'block';
+        input.style.borderColor = 'var(--danger)';
+      } else {
+        warn.textContent = '';
+        warn.style.display = 'none';
+        input.style.borderColor = '';
+      }
+      return Boolean(dup);
+    }
+
     async function openClientModal(clientId = null) {
       await refreshLicenseStatus();
       // Enforce 5-client lock on NEW client creation
@@ -1938,6 +1975,7 @@
         document.getElementById('clientInitDebtInput').value = '';
         document.getElementById('initialDebtGroup').style.display = 'block';
       }
+      checkDuplicateNameUI();
       openModal('clientModal');
       setTimeout(() => document.getElementById('clientNameInput').focus(), 120);
     }
@@ -1955,6 +1993,12 @@
       const initDebt = parseFloat(document.getElementById('clientInitDebtInput').value) || 0;
 
       if (!name) return showToast(t('tEnterName'));
+
+      if (findDuplicateClient(name, id)) {
+        checkDuplicateNameUI();
+        document.getElementById('clientNameInput').focus();
+        return showToast(t('tDupName'));
+      }
 
       if (id) {
         const c = state.clients.find(x => x.id === id);
