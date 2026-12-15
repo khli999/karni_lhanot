@@ -1,1425 +1,1615 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#047857" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="كارني الحانوت" />
-  <title>كارني الحانوت — دفتر الكريدي الذكي</title>
-
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23047857'/%3E%3Cpath d='M18 14h24a6 6 0 0 1 6 6v28a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z' fill='%23ffffff'/%3E%3Cpath d='M22 24h18M22 33h18M22 42h12' stroke='%23047857' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts (Cairo & Tajawal) with Offline Arabic Fallbacks -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="كارني الحانوت">
+  <title>كارني الحانوت | Karni El Hanout</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADgUlEQVR42u3cMU4bQRSA4ZkRFYoEtU/ATXKJNMhlJOjgDLjDUkqUJpfITXwCaiyhtKRCSlAiWK/t3Tfv++oosob375tFwrXMzNnN1UuhW9vVus7p81TDTuYoqqEncwzV4JM5hGrwyRxCNfhkDqEafDKH0Aw/kex7xqrBJ/M2aIafzNugGX4yR9AMP5kjaIafzBE0w0/mCJrhJ3MEzfCTOYJm+MkcQTP8ZI6gOSYya57+ZN4CzfCTOQJXIFyBPP3JugVsAGwAT3+ybgEbABvA05+sW8AGwAbw9CfrFrABsAEgdQCuP2S9BtkA2AAgABAA5FK9AGMDQFInET7k48XDoH+/2CxLKaU83d37CR/R+e21K9DUw//q9PLZRAoh9hVo1+EvpZRf3z+ZxIlE2ryz3QBjht8msA28BIMAcB0SACIQAAgAW0AAIAAQAAgAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAIIATR/C3iF/xfQy9ftW8DWD4U5+NAAx/6jMSAF6CQQBe8hxCwjMSgAhSn41fg4rAFQgEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAKAefM3wW98+/HTIfzD1y+fbQDD72wE4AfsjAQAAgABeMlzRgLwA3Y2Qfk1qAhcgUAAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAEIA/iXwj2nff+BNOGyDt8Ef9zAIwSD67AEAAIAAvk16EBWCQDP8E/BrUQNkAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAD4w/nttQBAAHj6CwDDLwCY3Gy/FmWxWZbHi4dR/8fp5bOfsCd/3A2w2CwNv+E/qHp2c/Uy9w85dBO8hvN0d28aDX78AOBgV6Dtal0dAxltV+vqt0Dk3gCOAAGAACBpAF6EyfgCbANgAzgCBOAaRMLrjw2ADfC/MqD3p78NgA3wXiHQ69PfBsAG+Ggp0NvT3wbABhhaDPTy9H93A4iAnoffFQhXoLEFQdSn/4c3gAjocfgHXYFEQG/DP/gdQAT0NPw7vQSLgF6Gf6cAREAvw79zACKgh+EfFYAIiD78owMQAZGHv5RS9jq8vmiXKIO/tw1gGxB1+Pe+AWwDogz+wQMQAhFuFUe7sgiBOV6nj35nFwJzeo+c9KVVDEwx9LMJQBSGfWq/AWuVL91g0fC/AAAAAElFTkSuQmCC">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADgUlEQVR42u3cMU4bQRSA4ZkRFYoEtU/ATXKJNMhlJOjgDLjDUkqUJpfITXwCaiyhtKRCSlAiWK/t3Tfv++oosob375tFwrXMzNnN1UuhW9vVus7p81TDTuYoqqEncwzV4JM5hGrwyRxCNfhkDqEafDKH0Aw/kex7xqrBJ/M2aIafzNugGX4yR9AMP5kjaIafzBE0w0/mCJrhJ3MEzfCTOYJm+MkcQTP8ZI6gOSYya57+ZN4CzfCTOQJXIFyBPP3JugVsAGwAT3+ybgEbABvA05+sW8AGwAbw9CfrFrABsAEgdQCuP2S9BtkA2AAgABAA5FK9AGMDQFInET7k48XDoH+/2CxLKaU83d37CR/R+e21K9DUw//q9PLZRAoh9hVo1+EvpZRf3z+ZxIlE2ryz3QBjht8msA28BIMAcB0SACIQAAgAW0AAIAAQAAgAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAIIATR/C3iF/xfQy9ftW8DWD4U5+NAAx/6jMSAF6CQQBe8hxCwjMSgAhSn41fg4rAFQgEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAKAefM3wW98+/HTIfzD1y+fbQDD72wE4AfsjAQAAgABeMlzRgLwA3Y2Qfk1qAhcgUAAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAEIA/iXwj2nff+BNOGyDt8Ef9zAIwSD67AEAAIAAvk16EBWCQDP8E/BrUQNkAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAD4w/nttQBAAHj6CwDDLwCY3Gy/FmWxWZbHi4dR/8fp5bOfsCd/3A2w2CwNv+E/qHp2c/Uy9w85dBO8hvN0d28aDX78AOBgV6Dtal0dAxltV+vqt0Dk3gCOAAGAACBpAF6EyfgCbANgAzgCBOAaRMLrjw2ADfC/MqD3p78NgA3wXiHQ69PfBsAG+Ggp0NvT3wbABhhaDPTy9H93A4iAnoffFQhXoLEFQdSn/4c3gAjocfgHXYFEQG/DP/gdQAT0NPw7vQSLgF6Gf6cAREAvw79zACKgh+EfFYAIiD78owMQAZGHv5RS9jq8vmiXKIO/tw1gGxB1+Pe+AWwDogz+wQMQAhFuFUe7sgiBOV6nj35nFwJzeo+c9KVVDEwx9LMJQBSGfWq/AWuVL91g0fC/AAAAAElFTkSuQmCC">
   <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --wa: #25d366;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
-      background-color: #f3f4f6;
-      color: #111827;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      line-height: 1.45;
     }
-    .safe-bottom {
-      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px 18px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
-    .num-ltr {
-      direction: ltr;
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      background: rgba(255,255,255,0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
       display: inline-block;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Print / PDF Report Styling */
-    @media print {
-      body { background: #ffffff !important; color: #000000 !important; }
-      #appShell, #pinLockScreen, #toastContainer, .modal-overlay { display: none !important; }
-      #printReportArea { display: block !important; padding: 16px; }
+    .dot.off { background: #fbbf24; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
-    #printReportArea { display: none; }
+    .icon-btn {
+      border: none;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .install-banner {
+      max-width: 720px;
+      margin: 10px auto 0;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .install-banner.show { display: flex; }
+    .install-btn {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .stat-val.debt { color: var(--danger); }
+    .stat-val.paid { color: var(--success); }
+    .stat-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Search & Filter */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .sort-select {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    /* Client Cards */
+    .client-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .client-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .client-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .client-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 3px;
+    }
+    .client-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .balance-badge {
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 16px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .balance-badge.has-debt {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .balance-badge.zero {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-credit { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .btn-pay { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+    .btn-wa { background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 10px 13px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-ghost { background: #f1f5f9; color: var(--text); }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 34px 18px;
+      border: 1.5px dashed var(--border);
+      color: var(--muted);
+    }
+    .empty-state .emoji { font-size: 44px; margin-bottom: 8px; }
+    .empty-state h3 { margin: 0 0 6px; color: var(--text); font-size: 17px; }
+    .empty-state p { margin: 0 0 16px; font-size: 13px; }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 25;
+      white-space: nowrap;
+    }
+    .fab:active { transform: translateX(-50%) scale(0.96); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 0;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 18px 26px;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.18);
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal { border-radius: 22px; }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .close-btn {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus { border-color: var(--primary); }
+    .amount-input {
+      font-size: 28px !important;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-btn:active { background: var(--primary-light); }
+
+    /* History list */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .tx-type { font-weight: 800; font-size: 14px; }
+    .tx-type.credit { color: var(--danger); }
+    .tx-type.pay { color: var(--success); }
+    .tx-note { font-size: 12px; color: var(--muted); }
+    .tx-del {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* Settings sections */
+    .settings-group {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .settings-group h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--primary-dark);
+    }
+    .stack-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* PIN Lock Overlay */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, var(--primary-dark), #042f2e);
+      color: #fff;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .pin-overlay.show { display: flex; }
+    .pin-dots {
+      display: flex;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .pin-dot.filled { background: #fff; border-color: #fff; }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 72px);
+      gap: 12px;
+      direction: ltr;
+    }
+    .pin-key {
+      height: 62px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pin-key:active { background: rgba(255,255,255,0.3); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 120;
+      transition: transform 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Print */
+    @media print {
+      .topbar, .search-box, .controls-row, .card-actions, .fab, .modal-backdrop, .toast, .pin-overlay {
+        display: none !important;
+      }
+      body { background: #fff; padding: 0; }
+      .client-card { box-shadow: none; break-inside: avoid; }
+    }
   </style>
 </head>
-<body class="min-h-screen">
+<body>
 
-  <!-- ==================== 4-DIGIT PIN LOCK OVERLAY ==================== -->
-  <div id="pinLockScreen" class="fixed inset-0 z-50 bg-emerald-800 text-white hidden flex-col items-center justify-center p-6">
-    <div class="w-full max-w-xs text-center space-y-6">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 flex items-center justify-center text-3xl shadow-lg">🔒</div>
-      <div>
-        <h2 class="text-2xl font-black">كارني الحانوت محمي</h2>
-        <p class="text-sm text-emerald-100 mt-1">دخل الرقم السري (4 أرقام) باش تفتح الدفتر</p>
-      </div>
-
-      <!-- 4 PIN Dots -->
-      <div id="pinDots" class="flex items-center justify-center gap-4 py-2" dir="ltr">
-        <span class="w-4 h-4 rounded-full border-2 border-white/60 transition"></span>
-        <span class="w-4 h-4 rounded-full border-2 border-white/60 transition"></span>
-        <span class="w-4 h-4 rounded-full border-2 border-white/60 transition"></span>
-        <span class="w-4 h-4 rounded-full border-2 border-white/60 transition"></span>
-      </div>
-      <p id="pinErrorMsg" class="text-xs font-bold text-amber-300 h-4"></p>
-
-      <!-- Numeric Keypad -->
-      <div class="grid grid-cols-3 gap-3 text-xl font-black" dir="ltr">
-        <button type="button" onclick="pressPinKey('1')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">1</button>
-        <button type="button" onclick="pressPinKey('2')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">2</button>
-        <button type="button" onclick="pressPinKey('3')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">3</button>
-        <button type="button" onclick="pressPinKey('4')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">4</button>
-        <button type="button" onclick="pressPinKey('5')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">5</button>
-        <button type="button" onclick="pressPinKey('6')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">6</button>
-        <button type="button" onclick="pressPinKey('7')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">7</button>
-        <button type="button" onclick="pressPinKey('8')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">8</button>
-        <button type="button" onclick="pressPinKey('9')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">9</button>
-        <button type="button" onclick="clearPinInput()" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-sm font-bold">مسح</button>
-        <button type="button" onclick="pressPinKey('0')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 transition">0</button>
-        <button type="button" onclick="backspacePinKey()" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-lg">⌫</button>
-      </div>
+  <!-- PIN Lock Screen -->
+  <div id="pinOverlay" class="pin-overlay">
+    <div style="font-size:44px;margin-bottom:6px;">🔒</div>
+    <h2 id="pinTitle" style="margin:0;font-size:22px;">أدخل القفل السري</h2>
+    <p id="pinError" style="margin:6px 0 0;color:#fca5a5;font-size:13px;min-height:18px;"></p>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" onclick="pinClear()">C</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" onclick="pinBack()">⌫</button>
     </div>
   </div>
 
-  <!-- ==================== MAIN MOBILE APP SHELL ==================== -->
-  <div id="appShell" class="max-w-lg mx-auto min-h-screen bg-[#f3f4f6] shadow-xl flex flex-col relative pb-24">
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
 
-    <!-- STICKY HEADER -->
-    <header class="sticky top-0 z-30 bg-[#047857] text-white px-4 py-3.5 shadow-md">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl shrink-0">📒</div>
-          <div class="min-w-0">
-            <h1 id="headerShopName" class="text-base sm:text-lg font-black leading-tight truncate">كارني الحانوت</h1>
-            <p class="text-[11px] text-emerald-100 font-semibold">دفتر الكريدي السريع • خدام بلا أنترنيت</p>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-icon">📒</div>
+        <div style="min-width:0;">
+          <h1 id="headerShopName">كارني الحانوت</h1>
+          <div class="offline-pill">
+            <span id="statusDot" class="dot"></span>
+            <span id="offlineStatusText">جاهز بلا أنترنيت</span>
           </div>
-        </div>
-
-        <button type="button" onclick="openAddCustomerModal()" class="px-3.5 py-2 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 active:scale-95 text-xs sm:text-sm font-black shadow-sm flex items-center gap-1 shrink-0 transition">
-          <span>+</span>
-          <span>زبون جديد</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- ==================== TAB 1: CUSTOMERS (الزبناء) ==================== -->
-    <main id="tabCustomers" class="flex-1 px-3.5 pt-4 space-y-4">
-
-      <!-- Top Dashboard Summary Card -->
-      <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 space-y-3">
-        <div class="text-center space-y-1">
-          <p class="text-xs font-bold text-gray-500">إجمالي الكريدي اللي كتسال</p>
-          <div class="text-3xl sm:text-4xl font-black text-red-600 tracking-tight">
-            <span id="dashTotalCredit" class="num-ltr">0</span>
-            <span class="text-base sm:text-lg font-extrabold text-red-500 mr-1">درهم</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gray-100">
-          <div class="bg-gray-50 rounded-xl p-2.5 text-center">
-            <div class="text-[11px] font-bold text-gray-500">زبناء عليهم الكريدي</div>
-            <div id="dashDebtorsCount" class="text-lg font-black text-gray-900 mt-0.5">0</div>
-          </div>
-          <div class="bg-emerald-50 rounded-xl p-2.5 text-center">
-            <div class="text-[11px] font-bold text-emerald-700">مدخول اليوم (الخلاص)</div>
-            <div class="text-lg font-black text-emerald-700 mt-0.5">
-              <span id="dashPaidToday" class="num-ltr">0</span>
-              <span class="text-xs font-bold">درهم</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Instant Search Bar -->
-      <div class="relative">
-        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-base pointer-events-none">🔍</span>
-        <input id="searchInput" type="text" oninput="renderCustomersList()" placeholder="قلّب بالسمية أو التليفون..." class="w-full bg-white border border-gray-200 rounded-2xl pr-10 pl-10 py-3 text-sm font-bold text-gray-900 shadow-sm focus:border-emerald-600 focus:outline-none" />
-        <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-gray-200 text-gray-600 text-xs font-black items-center justify-center">✕</button>
-      </div>
-
-      <!-- Filter Pills -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <button type="button" id="filter_all" onclick="setFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-emerald-700 text-white shadow-sm">الكل</button>
-        <button type="button" id="filter_debt" onclick="setFilter('debt')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200">عليهم الكريدي</button>
-        <button type="button" id="filter_paid" onclick="setFilter('paid')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200">خالصين</button>
-        <button type="button" id="filter_highest" onclick="setFilter('highest')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200">أكبر كريدي</button>
-      </div>
-
-      <!-- Customer Cards List -->
-      <div id="customersList" class="space-y-3"></div>
-    </main>
-
-    <!-- ==================== TAB 2: DAILY LOG (السجل اليومي) ==================== -->
-    <main id="tabDaily" class="hidden flex-1 px-3.5 pt-4 space-y-4">
-      <!-- Today Totals -->
-      <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black text-gray-900">📊 ملخص حركة اليوم</h2>
-          <span id="todayDateBadge" class="text-xs font-bold text-gray-500"></span>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-red-50 border border-red-100 rounded-xl p-3 text-center">
-            <div class="text-xs font-bold text-red-700">إجمالي الكريدي اليوم</div>
-            <div class="text-xl font-black text-red-600 mt-1">
-              <span id="dailyTotalCredit" class="num-ltr">0</span>
-              <span class="text-xs font-bold">درهم</span>
-            </div>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center">
-            <div class="text-xs font-bold text-emerald-700">إجمالي الخلاص اليوم</div>
-            <div class="text-xl font-black text-emerald-600 mt-1">
-              <span id="dailyTotalPaid" class="num-ltr">0</span>
-              <span class="text-xs font-bold">درهم</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Recent Transactions Feed -->
-      <section class="space-y-2.5">
-        <h3 class="text-xs font-extrabold text-gray-500 px-1">آخر العمليات المسجلة (من الأحدث للأقدم)</h3>
-        <div id="dailyLogList" class="space-y-2.5"></div>
-      </section>
-    </main>
-
-    <!-- ==================== TAB 3: BACKUP & SETTINGS (الحفظ والإعدادات) ==================== -->
-    <main id="tabSettings" class="hidden flex-1 px-3.5 pt-4 space-y-4">
-
-      <!-- Shop Info Card -->
-      <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 space-y-3.5">
-        <h2 class="text-sm font-black text-gray-900 flex items-center gap-1.5">
-          <span>🏪</span>
-          <span>معلومات الحانوت</span>
-        </h2>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1">اسم الحانوت (كيظهر فـ رسائل الواتساب والطباعة)</label>
-          <input id="settingShopName" type="text" placeholder="مثال: حانوت البركة" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold focus:bg-white focus:border-emerald-600 focus:outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1">رقم هاتفك الشخصي (اختياري — لإرسال النسخة لواتسابك)</label>
-          <input id="settingShopPhone" type="tel" placeholder="06XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold text-left focus:bg-white focus:border-emerald-600 focus:outline-none" dir="ltr" />
-        </div>
-
-        <button type="button" onclick="saveShopSettings()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold transition">
-          💾 حفظ معلومات الحانوت
-        </button>
-      </section>
-
-      <!-- 4-Digit PIN Protection -->
-      <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-black text-gray-900">🔒 قفل الدفتر برقم سري (PIN)</h2>
-            <p class="text-[11px] text-gray-500 mt-0.5">حماية حسابات الزبناء إلى سلّفتي التليفون لشي واحد</p>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer">
-            <input id="pinToggleCheckbox" type="checkbox" onchange="handlePinToggle()" class="sr-only peer" />
-            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
-          </label>
-        </div>
-
-        <div id="pinSetupBox" class="hidden pt-2 border-t border-gray-100 flex items-center gap-2">
-          <input id="pinCodeInput" type="tel" maxlength="4" pattern="[0-9]*" placeholder="4 أرقام (مثلاً 1234)" class="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-center text-base font-black tracking-widest focus:bg-white focus:border-emerald-600 focus:outline-none" dir="ltr" />
-          <button type="button" onclick="savePinCode()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">تفعيل القفل</button>
-        </div>
-      </section>
-
-      <!-- 3 Bulletproof Backup Methods -->
-      <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-black text-gray-900">🛡️ حفظ النسخة الاحتياطية (باش عمر الكريدي ما يضيع)</h2>
-          <p class="text-[11px] text-gray-500 mt-0.5">دير نسخة كل سيمانة باش وخا يتهرس التليفون تبقى فلوسك مضمونة</p>
-        </div>
-
-        <button type="button" onclick="sendFullBackupWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
-          <span>💬</span>
-          <span>صيفط نسخة للواتساب ديالي</span>
-        </button>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="exportJsonBackup()" class="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-            <span>⬇️</span>
-            <span>تحميل ملف (JSON)</span>
-          </button>
-
-          <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-            <span>⬆️</span>
-            <span>استرجاع (JSON)</span>
-            <input id="jsonRestoreInput" type="file" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" />
-          </label>
-        </div>
-
-        <button type="button" onclick="printPdfReport()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition">
-          <span>🖨️</span>
-          <span>طباعة الدفتر / حفظ كـ PDF</span>
-        </button>
-      </section>
-
-      <!-- Demo Data & Reset -->
-      <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 space-y-2.5">
-        <h2 class="text-sm font-black text-gray-900">⚙️ التجربة وإدارة البيانات</h2>
-        <button type="button" onclick="loadDemoData()" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-extrabold transition">
-          ✨ تعبئة بيانات تجريبية للتجربة
-        </button>
-        <button type="button" onclick="requestClearAllData()" class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-extrabold transition">
-          🗑️ مسح جميع البيانات
-        </button>
-      </section>
-    </main>
-
-    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg bg-white border-t border-gray-200 shadow-lg z-30 safe-bottom">
-      <div class="grid grid-cols-3 pt-2 px-2">
-        <button type="button" id="navBtn_customers" onclick="switchTab('customers')" class="flex flex-col items-center gap-1 py-1.5 rounded-xl text-emerald-700 font-black transition">
-          <span class="text-xl leading-none">👥</span>
-          <span class="text-[11px]">الزبناء</span>
-        </button>
-        <button type="button" id="navBtn_daily" onclick="switchTab('daily')" class="flex flex-col items-center gap-1 py-1.5 rounded-xl text-gray-400 font-bold transition">
-          <span class="text-xl leading-none">📅</span>
-          <span class="text-[11px]">السجل اليومي</span>
-        </button>
-        <button type="button" id="navBtn_settings" onclick="switchTab('settings')" class="flex flex-col items-center gap-1 py-1.5 rounded-xl text-gray-400 font-bold transition">
-          <span class="text-xl leading-none">⚙️</span>
-          <span class="text-[11px]">الحفظ والإعدادات</span>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <!-- ==================== MODAL 1: ADD / EDIT CUSTOMER ==================== -->
-  <div id="customerFormModal" class="modal-overlay fixed inset-0 z-40 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-        <h3 id="customerFormTitle" class="text-base font-black text-gray-900">➕ إضافة زبون جديد</h3>
-        <button type="button" onclick="closeModal('customerFormModal')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-black">✕</button>
-      </div>
-
-      <input id="editCustomerId" type="hidden" />
-
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1">سمية الزبون *</label>
-          <input id="custNameInput" type="text" placeholder="مثال: الحاج عبد الله" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold focus:bg-white focus:border-emerald-600 focus:outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1">رقم التليفون (مهم للواتساب)</label>
-          <input id="custPhoneInput" type="tel" placeholder="06XXXXXXXX" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold text-left focus:bg-white focus:border-emerald-600 focus:outline-none" dir="ltr" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1">لقب أو ملاحظة (اختياري)</label>
-          <input id="custNoteInput" type="text" placeholder="مثال: مول الطاكسي / الدار اللي حدا الجامع" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold focus:bg-white focus:border-emerald-600 focus:outline-none" />
-        </div>
-
-        <div id="initialBalanceGroup">
-          <label class="block text-xs font-bold text-gray-600 mb-1">كريدي قديم من الدفتر (اختياري — بالدرهم)</label>
-          <input id="custInitialDebtInput" type="number" step="0.5" min="0" placeholder="0" class="w-full px-3.5 py-3 rounded-xl border border-gray-200 bg-gray-50 text-base font-black text-center focus:bg-white focus:border-red-500 focus:outline-none" dir="ltr" />
         </div>
       </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="langToggleBtn" onclick="toggleLang()">FR</button>
+        <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+      </div>
+    </div>
+    <div id="installBanner" class="install-banner">
+      <span id="installPromptText">ثبّت التطبيق فـ تليفونك باش يخدم بلا أنترنيت</span>
+      <button class="install-btn" id="installBtn" onclick="triggerInstall()">تثبيت</button>
+    </div>
+  </header>
 
-      <button type="button" onclick="saveCustomerForm()" class="w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-black shadow-md transition">
-        ✅ حفظ الزبون
-      </button>
+  <!-- Main Content -->
+  <main class="container">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label" id="lblTotalDebt">إجمالي الكريدي</div>
+        <div class="stat-val debt" id="totalDebtVal">0 DH</div>
+        <div class="stat-sub" id="totalDebtCount">0 زبناء</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblTodayPaid">مدخول اليوم</div>
+        <div class="stat-val paid" id="todayPaidVal">0 DH</div>
+        <div class="stat-sub" id="todayCreditSub">كريدي اليوم: 0 DH</div>
+      </div>
+    </section>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" oninput="render()" placeholder="🔍 قلّب بالاسم ولا رقم الهاتف...">
+    </div>
+
+    <div class="controls-row">
+      <div class="chips">
+        <button class="chip active" id="filter-all" onclick="setFilter('all')">الكل</button>
+        <button class="chip" id="filter-debt" onclick="setFilter('debt')">عليهم كريدي</button>
+        <button class="chip" id="filter-zero" onclick="setFilter('zero')">خالصين</button>
+      </div>
+      <select id="sortSelect" class="sort-select" onchange="render()">
+        <option value="debt" id="optSortDebt">أكبر كريدي</option>
+        <option value="recent" id="optSortRecent">الأحدث</option>
+        <option value="name" id="optSortName">الاسم</option>
+      </select>
+    </div>
+
+    <section id="clientList" class="client-list"></section>
+  </main>
+
+  <!-- Add Client FAB -->
+  <button class="fab" onclick="openClientModal()">
+    <span>＋</span>
+    <span id="fabText">زبون جديد</span>
+  </button>
+
+  <!-- Add / Edit Client Modal -->
+  <div id="clientModal" class="modal-backdrop" onclick="backdropClose(event, 'clientModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="clientModalTitle">إضافة زبون جديد</h2>
+        <button class="close-btn" onclick="closeModal('clientModal')">×</button>
+      </div>
+      <input type="hidden" id="editClientId">
+      <div class="field">
+        <label id="lblClientName">اسم الزبون *</label>
+        <input type="text" id="clientNameInput" placeholder="مثلاً: سي محمد مول الطاكسي">
+      </div>
+      <div class="field">
+        <label id="lblClientPhone">رقم الهاتف (واتساب)</label>
+        <input type="tel" id="clientPhoneInput" placeholder="06XXXXXXXX">
+      </div>
+      <div class="field" id="initialDebtGroup">
+        <label id="lblInitialDebt">كريدي قديم (اختياري بالدرهم)</label>
+        <input type="number" step="0.5" min="0" id="clientInitDebtInput" placeholder="0">
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;" id="saveClientBtn" onclick="saveClient()">حفظ الزبون</button>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: FAST CALCULATOR TRANSACTION (3 TAPS MAX) ==================== -->
-  <div id="txModal" class="modal-overlay fixed inset-0 z-40 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-        <div>
-          <h3 id="txCustomerName" class="text-base font-black text-gray-900">الزبون</h3>
-          <p class="text-xs font-bold text-gray-500">الحساب الحالي: <strong id="txCurrentBalance" class="text-red-600">0 درهم</strong></p>
-        </div>
-        <button type="button" onclick="closeModal('txModal')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-black">✕</button>
+  <!-- Transaction Modal (+Credit / -Pay) -->
+  <div id="txModal" class="modal-backdrop" onclick="backdropClose(event, 'txModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="txModalTitle">زيد كريدي</h2>
+        <button class="close-btn" onclick="closeModal('txModal')">×</button>
       </div>
-
-      <!-- Toggle Credit (+) vs Payment (-) -->
-      <div class="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-2xl">
-        <button type="button" id="txTypeCreditBtn" onclick="setTxType('credit')" class="py-2.5 rounded-xl text-sm font-black transition bg-red-600 text-white shadow-sm">
-          + زيد كريدي
-        </button>
-        <button type="button" id="txTypePaymentBtn" onclick="setTxType('payment')" class="py-2.5 rounded-xl text-sm font-black transition text-gray-600">
-          - خلّصني
-        </button>
+      <div id="txClientBanner" style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+        <strong id="txClientName"></strong>
+        <span id="txClientBal" style="font-weight:800;"></span>
       </div>
-
-      <!-- Big Numeric Input -->
-      <div class="space-y-2">
-        <div class="relative">
-          <input id="txAmountInput" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0" class="w-full py-4 px-4 rounded-2xl border-2 border-red-200 bg-red-50/40 text-center text-3xl font-black text-gray-900 focus:outline-none focus:border-red-500" dir="ltr" />
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-extrabold text-gray-400">درهم</span>
-        </div>
-
-        <!-- Quick-Add Amount Chips -->
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button type="button" onclick="addQuickAmount(5)" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-xs font-black text-gray-800">+5</button>
-          <button type="button" onclick="addQuickAmount(10)" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-xs font-black text-gray-800">+10</button>
-          <button type="button" onclick="addQuickAmount(20)" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-xs font-black text-gray-800">+20</button>
-          <button type="button" onclick="addQuickAmount(50)" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-xs font-black text-gray-800">+50</button>
-          <button type="button" onclick="addQuickAmount(100)" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-xs font-black text-gray-800">+100</button>
-          <button id="payAllBtn" type="button" onclick="fillPayAll()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 active:scale-95 text-xs font-black text-emerald-800 border border-emerald-300">✓ خلّص الكل</button>
-        </div>
+      <div class="field">
+        <label id="lblAmount">المبلغ (درهم / DH)</label>
+        <input type="number" step="0.5" min="0" id="txAmountInput" class="amount-input" placeholder="0">
       </div>
-
-      <!-- Optional Short Note + Moroccan Grocery Chips -->
-      <div class="space-y-2">
-        <input id="txNoteInput" type="text" placeholder="ملاحظة قصيرة (اختياري)..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold focus:bg-white focus:border-emerald-600 focus:outline-none" />
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="setQuickNote('خبز وحليب')" class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700">🥖 خبز وحليب</button>
-          <button type="button" onclick="setQuickNote('بوطا غاز')" class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700">🔥 بوطا غاز</button>
-          <button type="button" onclick="setQuickNote('تقدية')" class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700">🛒 تقدية</button>
-          <button type="button" onclick="setQuickNote('دقيق وزيت')" class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700">🫒 دقيق وزيت</button>
-          <button type="button" onclick="setQuickNote('شحن')" class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700">📱 شحن</button>
-        </div>
+      <div class="preset-grid">
+        <button class="preset-btn" onclick="addPreset(5)">+5</button>
+        <button class="preset-btn" onclick="addPreset(10)">+10</button>
+        <button class="preset-btn" onclick="addPreset(20)">+20</button>
+        <button class="preset-btn" onclick="addPreset(50)">+50</button>
+        <button class="preset-btn" onclick="addPreset(100)">+100</button>
       </div>
-
-      <!-- Big Confirmation Button -->
-      <button id="txConfirmBtn" type="button" onclick="confirmTransaction()" class="w-full py-4 rounded-2xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-black shadow-lg transition">
-        ✅ تسجيل الكريدي
-      </button>
+      <button id="payAllBtn" class="btn btn-ghost" style="width:100%;margin-bottom:12px;display:none;" onclick="fillPayAll()">خلّص الكل</button>
+      <div class="field">
+        <label id="lblNote">ملاحظة (اختياري)</label>
+        <input type="text" id="txNoteInput" placeholder="مثلاً: خبز وحليب، سكر...">
+      </div>
+      <button class="btn" id="confirmTxBtn" style="width:100%;padding:14px;font-size:16px;" onclick="saveTransaction()">تأكيد</button>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: CUSTOMER DETAILS & HISTORY ==================== -->
-  <div id="detailModal" class="modal-overlay fixed inset-0 z-40 bg-black/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl max-h-[92vh] flex flex-col">
-      <!-- Header -->
-      <div class="flex items-start justify-between gap-2 border-b border-gray-100 pb-3 shrink-0">
+  <!-- Client Details & History Modal -->
+  <div id="detailModal" class="modal-backdrop" onclick="backdropClose(event, 'detailModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detailName">تفاصيل الزبون</h2>
+        <button class="close-btn" onclick="closeModal('detailModal')">×</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:12px;border-radius:14px;border:1px solid var(--border);margin-bottom:12px;">
         <div>
-          <h3 id="detailName" class="text-lg font-black text-gray-900"></h3>
-          <p id="detailSubInfo" class="text-xs font-bold text-gray-500 mt-0.5"></p>
+          <div id="detailPhone" style="font-size:13px;color:var(--muted);"></div>
+          <div id="detailBalLabel" style="font-size:12px;color:var(--muted);margin-top:2px;">المجموع الحالي</div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="editCurrentDetailCustomer()" class="px-2.5 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold">✏️ تعديل</button>
-          <button type="button" onclick="closeModal('detailModal')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-black">✕</button>
-        </div>
+        <div id="detailBalance" style="font-size:24px;font-weight:900;"></div>
       </div>
-
-      <!-- Balance & Fast Actions -->
-      <div class="bg-gray-50 rounded-2xl p-3.5 text-center space-y-3 shrink-0">
-        <div>
-          <div class="text-xs font-bold text-gray-500">المجموع الحالي</div>
-          <div id="detailBalanceDisplay" class="text-3xl font-black mt-0.5"></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="openTxFromDetail('credit')" class="py-2.5 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-black">+ زيد كريدي</button>
-          <button type="button" onclick="openTxFromDetail('payment')" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-black">- خلّصني</button>
-        </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button class="btn btn-credit" id="detailCreditBtn" onclick="openTxFromDetail('credit')">+ كريدي</button>
+        <button class="btn btn-pay" id="detailPayBtn" onclick="openTxFromDetail('pay')">- خلّص</button>
       </div>
-
-      <!-- Call & WhatsApp Actions -->
-      <div class="grid grid-cols-3 gap-2 shrink-0">
-        <a id="detailCallLink" href="#" class="py-2.5 px-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-extrabold text-center transition">📞 اتصال</a>
-        <button type="button" onclick="sendWhatsAppReminder(activeDetailCustomerId)" class="py-2.5 px-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-extrabold transition">💬 تذكير</button>
-        <button type="button" onclick="sendWhatsAppStatement(activeDetailCustomerId)" class="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold transition">📄 كشف حساب</button>
+      <div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-wa" id="detailWaBtn" onclick="sendStatementWa()">💬 كشف حساب واتساب</button>
+        <button class="btn btn-ghost" onclick="editFromDetail()" title="Edit">✏️</button>
+        <button class="btn btn-ghost" style="color:var(--danger);" onclick="deleteCurrentClient()" title="Delete">🗑️</button>
       </div>
-
-      <!-- Transaction History List -->
-      <div class="flex-1 overflow-y-auto space-y-2 min-h-[140px]">
-        <h4 class="text-xs font-extrabold text-gray-500 sticky top-0 bg-white py-1">سجل العمليات</h4>
-        <div id="detailHistoryList" class="space-y-2"></div>
-      </div>
-
-      <!-- Delete Customer Button -->
-      <div class="pt-2 border-t border-gray-100 shrink-0">
-        <button type="button" onclick="requestDeleteCustomer(activeDetailCustomerId)" class="w-full py-2 rounded-xl text-red-600 hover:bg-red-50 text-xs font-extrabold transition">
-          🗑️ حذف هذا الزبون نهائياً
-        </button>
-      </div>
+      <h3 id="lblHistory" style="margin:0 0 8px;font-size:14px;color:var(--muted);">سجل العمليات</h3>
+      <div id="txHistoryList" class="tx-list"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: CUSTOM CONFIRMATION DIALOG (NO alert/confirm) ==================== -->
-  <div id="confirmModal" class="modal-overlay fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl text-center">
-      <div class="text-3xl">⚠️</div>
-      <h3 id="confirmTitle" class="text-base font-black text-gray-900">تأكيد العملية</h3>
-      <p id="confirmMessage" class="text-xs sm:text-sm text-gray-600 font-semibold leading-relaxed"></p>
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" onclick="closeModal('confirmModal')" class="py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-extrabold">إلغاء</button>
-        <button id="confirmActionBtn" type="button" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold">تأكيد</button>
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="modal-backdrop" onclick="backdropClose(event, 'settingsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsTitle">الإعدادات والنسخ الاحتياطي</h2>
+        <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
+      </div>
+
+      <div class="settings-group">
+        <h3 id="secShop">🏪 معلومات الحانوت</h3>
+        <div class="field" style="margin-bottom:8px;">
+          <input type="text" id="shopNameInput" placeholder="اسم الحانوت">
+        </div>
+        <button class="btn btn-primary" style="width:100%;" id="saveShopBtn" onclick="saveShopName()">حفظ الاسم</button>
+      </div>
+
+      <div class="settings-group">
+        <h3 id="secBackup">💾 النسخ الاحتياطي (حماية الكريدي)</h3>
+        <div class="stack-btns">
+          <button class="btn btn-wa" id="btnWaBackup" onclick="backupToWhatsApp()">💬 إرسال نسخة كاملة للواتساب</button>
+          <button class="btn btn-primary" id="btnJsonExport" onclick="exportJson()">⬇️ تحميل ملف احتياطي (JSON)</button>
+          <button class="btn btn-ghost" id="btnJsonImport" onclick="document.getElementById('importFile').click()">⬆️ استرجاع من ملف (JSON)</button>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importJson(event)">
+          <button class="btn btn-ghost" id="btnPrintPdf" onclick="printLedger()">🖨️ طباعة أو حفظ الدفتر (PDF)</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 id="secPin">🔒 القفل السري (4 أرقام)</h3>
+        <div style="display:flex;gap:8px;">
+          <input type="password" inputmode="numeric" maxlength="4" id="pinInput" placeholder="1234" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border);font-size:16px;text-align:center;">
+          <button class="btn btn-primary" id="btnSavePin" onclick="savePin()">تفعيل</button>
+          <button class="btn btn-ghost" id="btnClearPin" onclick="removePin()">إلغاء</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 id="secDemo">🧪 تجربة وإدارة البيانات</h3>
+        <div class="stack-btns">
+          <button class="btn btn-ghost" id="btnLoadDemo" onclick="loadDemoData()">✨ تعبئة بيانات تجريبية</button>
+          <button class="btn btn-credit" id="btnResetAll" onclick="clearAllData()">🗑️ مسح جميع البيانات</button>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- ==================== PRINTABLE PDF REPORT AREA ==================== -->
-  <div id="printReportArea" dir="rtl"></div>
-
-  <!-- ==================== TOAST CONTAINER ==================== -->
-  <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-4 space-y-2 pointer-events-none"></div>
 
   <script>
-    // =========================================================================
-    // 1. STATE & LOCALSTORAGE PERSISTENCE
-    // =========================================================================
-    const STORAGE_KEY = 'karni_el_hanout_v1';
+    const STORAGE_KEY = 'karni_el_hanout_v2';
+    let state = loadState();
+    let currentFilter = 'all';
+    let activeClientId = null;
+    let activeTxType = 'credit';
+    let deferredPrompt = null;
+    let enteredPin = '';
 
-    let appData = {
-      settings: {
-        shopName: 'كارني الحانوت',
-        shopPhone: '',
-        pinEnabled: false,
-        pinCode: ''
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        defaultShop: 'كارني الحانوت',
+        langBtn: 'FR',
+        offlineReady: 'جاهز بلا أنترنيت ✓',
+        offlineMode: 'شغال بلا أنترنيت ✈️',
+        installPrompt: 'ثبّت التطبيق فـ تليفونك باش يخدم بلا أنترنيت',
+        installBtn: 'تثبيت',
+        totalDebt: 'إجمالي الكريدي',
+        todayPaid: 'مدخول اليوم',
+        todayCredit: 'كريدي اليوم',
+        clientsOwing: 'زبناء عليهم كريدي',
+        searchPh: '🔍 قلّب بالاسم ولا رقم الهاتف...',
+        fAll: 'الكل',
+        fDebt: 'عليهم كريدي',
+        fZero: 'خالصين',
+        sDebt: 'أكبر كريدي',
+        sRecent: 'الأحدث',
+        sName: 'الاسم',
+        fab: 'زبون جديد',
+        btnCredit: '+ كريدي',
+        btnPay: '- خلّص',
+        btnWa: '💬 واتساب',
+        settled: 'خالص ✓',
+        noPhone: 'بلا رقم هاتف',
+        emptyTitle: 'الدفتر باقي خاوي',
+        emptySub: 'زيد أول زبون أو جرّب ببيانات تجريبية باش تشوف كيفاش كيخدم التطبيق.',
+        emptyDemoBtn: '✨ تعبئة بيانات تجريبية',
+        addClientTitle: 'إضافة زبون جديد',
+        editClientTitle: 'تعديل معلومات الزبون',
+        lblClientName: 'اسم الزبون *',
+        phClientName: 'مثلاً: سي محمد مول الطاكسي',
+        lblClientPhone: 'رقم الهاتف (واتساب)',
+        lblInitialDebt: 'كريدي قديم (اختياري بالدرهم)',
+        saveClient: 'حفظ الزبون',
+        txCreditTitle: 'زيد كريدي',
+        txPayTitle: 'تسجيل الخلاص',
+        lblAmount: 'المبلغ (درهم / DH)',
+        payAll: 'خلّص الكل',
+        lblNote: 'ملاحظة (اختياري)',
+        phNote: 'مثلاً: خبز وحليب، سكر...',
+        confirmCredit: 'تأكيد زيادة الكريدي',
+        confirmPay: 'تأكيد الخلاص',
+        detailBalLabel: 'المجموع الحالي',
+        detailWa: '💬 كشف حساب واتساب',
+        lblHistory: 'سجل العمليات',
+        noTx: 'ما كايناش عمليات مسجلة بعد.',
+        txCreditLabel: 'كريدي',
+        txPayLabel: 'خلاص',
+        initDebtNote: 'كريدي قديم',
+        settingsTitle: 'الإعدادات والنسخ الاحتياطي',
+        secShop: '🏪 معلومات الحانوت',
+        saveShop: 'حفظ الاسم',
+        secBackup: '💾 النسخ الاحتياطي (حماية الكريدي)',
+        btnWaBackup: '💬 إرسال نسخة كاملة للواتساب',
+        btnJsonExport: '⬇️ تحميل ملف احتياطي (JSON)',
+        btnJsonImport: '⬆️ استرجاع من ملف (JSON)',
+        btnPrintPdf: '🖨️ طباعة أو حفظ الدفتر (PDF)',
+        secPin: '🔒 القفل السري (4 أرقام)',
+        btnSavePin: 'تفعيل',
+        btnClearPin: 'إلغاء',
+        secDemo: '🧪 تجربة وإدارة البيانات',
+        btnLoadDemo: '✨ تعبئة بيانات تجريبية',
+        btnResetAll: '🗑️ مسح جميع البيانات',
+        pinTitle: 'أدخل القفل السري',
+        pinWrong: 'الرقم السري خاطئ، حاول مرة أخرى',
+        tSaved: 'تم الحفظ بنجاح ✓',
+        tDeleted: 'تم الحذف',
+        tEnterName: 'عافاك اكتب اسم الزبون',
+        tValidAmount: 'عافاك أدخل مبلغ صحيح أكبر من 0',
+        tPin4: 'الرقم السري خاصو يكون فيه 4 أرقام',
+        tPinSet: 'تم تفعيل القفل السري 🔒',
+        tPinOff: 'تم إلغاء القفل السري 🔓',
+        tDemoLoaded: 'تمت إضافة زبناء تجريبيين ✓',
+        tImportOk: 'تم استرجاع البيانات بنجاح ✓',
+        tImportErr: 'الملف غير صالح',
+        cDeleteClient: 'واش متأكد بغيتي تمسح هاد الزبون والسجل ديالو كامل؟',
+        cDeleteTx: 'واش بغيتي تمسح هاد العملية؟',
+        cResetAll: 'تحذير: هاد الخطوة غادي تمسح جميع الزبناء والكريدي! واش متأكد؟',
+        waReminder: (shop, name, bal) =>
+          `السلام عليكم أخويا/أختي ${name}، معاك ${shop}. غير تذكير لطيف باللي المجموع اللي باقي فـ الكارني هو *${bal} درهم*. الله يجازيك بخير ونهارك مبروك.`,
+        waStatementHeader: (shop, name, bal) =>
+          `📒 *كشف حساب - ${shop}*\n👤 الزبون: ${name}\n💰 المجموع الحالي: *${bal} درهم*\n\nآخر العمليات:`,
+        waBackupHeader: (shop, total, date) =>
+          `📒 *نسخة احتياطية - ${shop}*\n📅 التاريخ: ${date}\n💰 إجمالي الكريدي: *${total} درهم*\n\nلائحة الزبناء:`,
+        currency: 'DH'
       },
-      customers: []
+      fr: {
+        dir: 'ltr',
+        defaultShop: 'Karni El Hanout',
+        langBtn: 'عربي',
+        offlineReady: 'Prêt hors-ligne ✓',
+        offlineMode: 'Mode hors-ligne ✈️',
+        installPrompt: "Installez l'app sur votre téléphone (100% hors-ligne)",
+        installBtn: 'Installer',
+        totalDebt: 'Total Crédit',
+        todayPaid: "Encaissé aujourd'hui",
+        todayCredit: "Crédit du jour",
+        clientsOwing: 'clients avec crédit',
+        searchPh: '🔍 Chercher par nom ou téléphone...',
+        fAll: 'Tous',
+        fDebt: 'En crédit',
+        fZero: 'Réglés',
+        sDebt: 'Plus grand crédit',
+        sRecent: 'Plus récents',
+        sName: 'Nom (A-Z)',
+        fab: 'Nouveau client',
+        btnCredit: '+ Crédit',
+        btnPay: '- Payer',
+        btnWa: '💬 WhatsApp',
+        settled: 'Réglé ✓',
+        noPhone: 'Sans téléphone',
+        emptyTitle: 'Le carnet est vide',
+        emptySub: 'Ajoutez votre premier client ou chargez des données démo pour tester.',
+        emptyDemoBtn: '✨ Charger données démo',
+        addClientTitle: 'Nouveau client',
+        editClientTitle: 'Modifier le client',
+        lblClientName: 'Nom du client *',
+        phClientName: 'Ex: Mohammed Taxi',
+        lblClientPhone: 'Téléphone (WhatsApp)',
+        lblInitialDebt: 'Ancien crédit (optionnel en DH)',
+        saveClient: 'Enregistrer',
+        txCreditTitle: 'Ajouter un crédit',
+        txPayTitle: 'Enregistrer un paiement',
+        lblAmount: 'Montant (DH)',
+        payAll: 'Tout payer',
+        lblNote: 'Note (optionnel)',
+        phNote: 'Ex: Pain, lait, sucre...',
+        confirmCredit: 'Valider le crédit',
+        confirmPay: 'Valider le paiement',
+        detailBalLabel: 'Solde actuel',
+        detailWa: '💬 Relevé WhatsApp',
+        lblHistory: 'Historique des opérations',
+        noTx: 'Aucune opération enregistrée.',
+        txCreditLabel: 'Crédit',
+        txPayLabel: 'Paiement',
+        initDebtNote: 'Ancien solde',
+        settingsTitle: 'Paramètres & Sauvegarde',
+        secShop: '🏪 Infos du magasin',
+        saveShop: 'Enregistrer le nom',
+        secBackup: '💾 Sauvegarde (Sécurité)',
+        btnWaBackup: '💬 Envoyer copie sur WhatsApp',
+        btnJsonExport: '⬇️ Exporter fichier (JSON)',
+        btnJsonImport: '⬆️ Restaurer fichier (JSON)',
+        btnPrintPdf: '🖨️ Imprimer / Enregistrer PDF',
+        secPin: '🔒 Code PIN (4 chiffres)',
+        btnSavePin: 'Activer',
+        btnClearPin: 'Désactiver',
+        secDemo: '🧪 Démo & Données',
+        btnLoadDemo: '✨ Charger données démo',
+        btnResetAll: '🗑️ Effacer toutes les données',
+        pinTitle: 'Entrez le code PIN',
+        pinWrong: 'Code PIN incorrect, réessayez',
+        tSaved: 'Enregistré avec succès ✓',
+        tDeleted: 'Supprimé',
+        tEnterName: 'Veuillez saisir le nom du client',
+        tValidAmount: 'Veuillez saisir un montant supérieur à 0',
+        tPin4: 'Le code PIN doit contenir 4 chiffres',
+        tPinSet: 'Code PIN activé 🔒',
+        tPinOff: 'Code PIN désactivé 🔓',
+        tDemoLoaded: 'Clients démo ajoutés ✓',
+        tImportOk: 'Données restaurées avec succès ✓',
+        tImportErr: 'Fichier JSON invalide',
+        cDeleteClient: 'Supprimer ce client et tout son historique ?',
+        cDeleteTx: 'Supprimer cette opération ?',
+        cResetAll: 'Attention : toutes les données seront effacées ! Continuer ?',
+        waReminder: (shop, name, bal) =>
+          `Bonjour ${name}, c'est ${shop}. Petit rappel amical : votre solde actuel sur le carnet est de *${bal} DH*. Merci beaucoup et bonne journée.`,
+        waStatementHeader: (shop, name, bal) =>
+          `📒 *Relevé de compte - ${shop}*\n👤 Client : ${name}\n💰 Solde actuel : *${bal} DH*\n\nDernières opérations :`,
+        waBackupHeader: (shop, total, date) =>
+          `📒 *Sauvegarde - ${shop}*\n📅 Date : ${date}\n💰 Total Crédits : *${total} DH*\n\nListe des clients :`,
+        currency: 'DH'
+      }
     };
 
-    let currentTab = 'customers';
-    let currentFilter = 'all';
-    let activeTxCustomerId = null;
-    let activeTxType = 'credit';
-    let activeDetailCustomerId = null;
-    let pinInputBuffer = '';
+    function t(key) {
+      return I18N[state.lang][key];
+    }
 
-    function loadAppData() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.customers)) {
-            appData = {
-              settings: { ...appData.settings, ...(parsed.settings || {}) },
-              customers: parsed.customers
-            };
-          }
+          return {
+            lang: parsed.lang || 'ar',
+            shopName: parsed.shopName || '',
+            pin: parsed.pin || '',
+            clients: Array.isArray(parsed.clients) ? parsed.clients : []
+          };
         }
-      } catch (e) {
-        console.error('Failed to load localStorage', e);
+      } catch (e) {}
+      return { lang: 'ar', shopName: '', pin: '', clients: [] };
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmtNum(n) {
+      const num = Math.round((Number(n) || 0) * 100) / 100;
+      return Number.isInteger(num) ? num.toString() : num.toFixed(2);
+    }
+
+    function fmtDate(ts) {
+      const d = new Date(ts);
+      return d.toLocaleDateString(state.lang === 'ar' ? 'ar-MA' : 'fr-FR', {
+        day: '2-digit', month: '2-digit', year: '2-digit'
+      }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getClientBalance(c) {
+      return (c.txs || []).reduce((acc, tx) => acc + (tx.type === 'credit' ? tx.amount : -tx.amount), 0);
+    }
+
+    function getLastActivity(c) {
+      if (c.txs && c.txs.length) return Math.max(...c.txs.map(x => x.date));
+      return c.createdAt || 0;
+    }
+
+    function formatMoroccanPhone(phone) {
+      let p = (phone || '').replace(/[^0-9+]/g, '');
+      if (!p) return '';
+      if (p.startsWith('+')) p = p.slice(1);
+      if (p.startsWith('00')) p = p.slice(2);
+      if (p.startsWith('0') && p.length === 10) p = '212' + p.slice(1);
+      return p;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t('dir');
+      document.getElementById('headerShopName').textContent = state.shopName || t('defaultShop');
+      document.getElementById('langToggleBtn').textContent = t('langBtn');
+      document.getElementById('installPromptText').textContent = t('installPrompt');
+      document.getElementById('installBtn').textContent = t('installBtn');
+      document.getElementById('lblTotalDebt').textContent = t('totalDebt');
+      document.getElementById('lblTodayPaid').textContent = t('todayPaid');
+      document.getElementById('searchInput').placeholder = t('searchPh');
+      document.getElementById('filter-all').textContent = t('fAll');
+      document.getElementById('filter-debt').textContent = t('fDebt');
+      document.getElementById('filter-zero').textContent = t('fZero');
+      document.getElementById('optSortDebt').textContent = t('sDebt');
+      document.getElementById('optSortRecent').textContent = t('sRecent');
+      document.getElementById('optSortName').textContent = t('sName');
+      document.getElementById('fabText').textContent = t('fab');
+      document.getElementById('lblClientName').textContent = t('lblClientName');
+      document.getElementById('clientNameInput').placeholder = t('phClientName');
+      document.getElementById('lblClientPhone').textContent = t('lblClientPhone');
+      document.getElementById('lblInitialDebt').textContent = t('lblInitialDebt');
+      document.getElementById('saveClientBtn').textContent = t('saveClient');
+      document.getElementById('lblAmount').textContent = t('lblAmount');
+      document.getElementById('payAllBtn').textContent = t('payAll');
+      document.getElementById('lblNote').textContent = t('lblNote');
+      document.getElementById('txNoteInput').placeholder = t('phNote');
+      document.getElementById('detailBalLabel').textContent = t('detailBalLabel');
+      document.getElementById('detailCreditBtn').textContent = t('btnCredit');
+      document.getElementById('detailPayBtn').textContent = t('btnPay');
+      document.getElementById('detailWaBtn').textContent = t('detailWa');
+      document.getElementById('lblHistory').textContent = t('lblHistory');
+      document.getElementById('settingsTitle').textContent = t('settingsTitle');
+      document.getElementById('secShop').textContent = t('secShop');
+      document.getElementById('saveShopBtn').textContent = t('saveShop');
+      document.getElementById('secBackup').textContent = t('secBackup');
+      document.getElementById('btnWaBackup').textContent = t('btnWaBackup');
+      document.getElementById('btnJsonExport').textContent = t('btnJsonExport');
+      document.getElementById('btnJsonImport').textContent = t('btnJsonImport');
+      document.getElementById('btnPrintPdf').textContent = t('btnPrintPdf');
+      document.getElementById('secPin').textContent = t('secPin');
+      document.getElementById('btnSavePin').textContent = t('btnSavePin');
+      document.getElementById('btnClearPin').textContent = t('btnClearPin');
+      document.getElementById('secDemo').textContent = t('secDemo');
+      document.getElementById('btnLoadDemo').textContent = t('btnLoadDemo');
+      document.getElementById('btnResetAll').textContent = t('btnResetAll');
+      document.getElementById('pinTitle').textContent = t('pinTitle');
+      updateOnlineBadge();
+      render();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'ar' ? 'fr' : 'ar';
+      persist();
+      applyLanguage();
+    }
+
+    function updateOnlineBadge() {
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('offlineStatusText');
+      if (navigator.onLine) {
+        dot.classList.remove('off');
+        txt.textContent = t('offlineReady');
+      } else {
+        dot.classList.add('off');
+        txt.textContent = t('offlineMode');
       }
     }
 
-    function saveAppData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        showToast('تعذر حفظ البيانات في الذاكرة المحلية.', 'error');
-      }
-    }
-
-    // =========================================================================
-    // 2. HELPERS: FORMATTING, ESCAPING, MOROCCAN PHONE & TOAST
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatMoney(num) {
-      const val = Number(num) || 0;
-      return val.toLocaleString('en-US', { maximumFractionDigits: 2 });
-    }
-
-    function formatDateShort(isoStr) {
-      if (!isoStr) return 'جديد';
-      const d = new Date(isoStr);
-      if (isNaN(d.getTime())) return '';
-      const today = new Date();
-      const isToday = d.toDateString() === today.toDateString();
-      const timeStr = d.toLocaleTimeString('fr-MA', { hour: '2-digit', minute: '2-digit' });
-      if (isToday) return `اليوم ${timeStr}`;
-      return d.toLocaleDateString('fr-MA', { day: '2-digit', month: '2-digit' }) + ' • ' + timeStr;
-    }
-
-    function isTodayIso(isoStr) {
-      if (!isoStr) return false;
-      const d = new Date(isoStr);
-      return d.toDateString() === new Date().toDateString();
-    }
-
-    function normalizeMoroccanPhone(phone) {
-      let digits = String(phone || '').replace(/[^\d+]/g, '');
-      if (!digits) return '';
-      if (digits.startsWith('+')) digits = digits.slice(1);
-      if (digits.startsWith('00')) digits = digits.slice(2);
-      if (digits.startsWith('0') && digits.length === 10) {
-        return '212' + digits.slice(1);
-      }
-      if (digits.startsWith('212')) return digits;
-      return digits;
-    }
-
-    function getCustomerBalance(cust) {
-      return (cust.transactions || []).reduce((sum, tx) => {
-        const amt = Number(tx.amount) || 0;
-        return tx.type === 'credit' ? sum + amt : sum - amt;
-      }, 0);
-    }
-
-    function getCustomerLastDate(cust) {
-      const txs = cust.transactions || [];
-      if (txs.length === 0) return cust.createdAt || null;
-      return txs[0].date;
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      const bg = type === 'error'
-        ? 'bg-red-600 text-white'
-        : type === 'info'
-          ? 'bg-slate-800 text-white'
-          : 'bg-emerald-700 text-white';
-      el.className = `${bg} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-extrabold text-center transition-all duration-300`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 2600);
-    }
-
-    function openModal(id) {
-      const m = document.getElementById(id);
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function showConfirmDialog(title, message, onConfirm) {
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMessage').textContent = message;
-      const btn = document.getElementById('confirmActionBtn');
-      btn.onclick = () => {
-        closeModal('confirmModal');
-        onConfirm();
-      };
-      openModal('confirmModal');
-    }
-
-    // =========================================================================
-    // 3. NAVIGATION & RENDERING
-    // =========================================================================
-    function switchTab(tab) {
-      currentTab = tab;
-      const tabs = { customers: 'tabCustomers', daily: 'tabDaily', settings: 'tabSettings' };
-      Object.keys(tabs).forEach(k => {
-        document.getElementById(tabs[k]).classList.toggle('hidden', k !== tab);
-        const btn = document.getElementById('navBtn_' + k);
-        if (k === tab) {
-          btn.className = 'flex flex-col items-center gap-1 py-1.5 rounded-xl text-emerald-700 font-black transition';
-        } else {
-          btn.className = 'flex flex-col items-center gap-1 py-1.5 rounded-xl text-gray-400 font-bold transition';
-        }
+    function setFilter(f) {
+      currentFilter = f;
+      ['all', 'debt', 'zero'].forEach(k => {
+        document.getElementById('filter-' + k).classList.toggle('active', k === f);
       });
-
-      if (tab === 'customers') renderAll();
-      if (tab === 'daily') renderDailyLog();
-      if (tab === 'settings') renderSettingsUI();
+      render();
     }
 
-    function setFilter(filterKey) {
-      currentFilter = filterKey;
-      ['all', 'debt', 'paid', 'highest'].forEach(f => {
-        const btn = document.getElementById('filter_' + f);
-        if (f === filterKey) {
-          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-emerald-700 text-white shadow-sm';
-        } else {
-          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200';
-        }
-      });
-      renderCustomersList();
-    }
+    function render() {
+      let totalDebt = 0;
+      let owingCount = 0;
+      let todayPaid = 0;
+      let todayCredit = 0;
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      const startMs = todayStart.getTime();
 
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      renderCustomersList();
-    }
-
-    function renderAll() {
-      document.getElementById('headerShopName').textContent = appData.settings.shopName || 'كارني الحانوت';
-      renderDashboard();
-      renderCustomersList();
-      if (currentTab === 'daily') renderDailyLog();
-    }
-
-    function renderDashboard() {
-      let totalCredit = 0;
-      let debtorsCount = 0;
-      let paidToday = 0;
-
-      appData.customers.forEach(c => {
-        const bal = getCustomerBalance(c);
+      state.clients.forEach(c => {
+        const bal = getClientBalance(c);
         if (bal > 0) {
-          totalCredit += bal;
-          debtorsCount++;
+          totalDebt += bal;
+          owingCount++;
         }
-        (c.transactions || []).forEach(tx => {
-          if (tx.type === 'payment' && isTodayIso(tx.date)) {
-            paidToday += Number(tx.amount) || 0;
+        (c.txs || []).forEach(tx => {
+          if (tx.date >= startMs) {
+            if (tx.type === 'pay') todayPaid += tx.amount;
+            else todayCredit += tx.amount;
           }
         });
       });
 
-      document.getElementById('dashTotalCredit').textContent = formatMoney(totalCredit);
-      document.getElementById('dashDebtorsCount').textContent = debtorsCount;
-      document.getElementById('dashPaidToday').textContent = formatMoney(paidToday);
-    }
+      document.getElementById('totalDebtVal').textContent = `${fmtNum(totalDebt)} ${t('currency')}`;
+      document.getElementById('totalDebtCount').textContent = `${owingCount} ${t('clientsOwing')}`;
+      document.getElementById('todayPaidVal').textContent = `${fmtNum(todayPaid)} ${t('currency')}`;
+      document.getElementById('todayCreditSub').textContent = `${t('todayCredit')}: ${fmtNum(todayCredit)} ${t('currency')}`;
 
-    function renderCustomersList() {
-      const container = document.getElementById('customersList');
-      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const clearBtn = document.getElementById('clearSearchBtn');
-      clearBtn.classList.toggle('hidden', !query);
-      clearBtn.classList.toggle('flex', Boolean(query));
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
 
-      let list = appData.customers.map(c => ({
-        ...c,
-        balance: getCustomerBalance(c),
-        lastDate: getCustomerLastDate(c)
-      }));
+      let list = state.clients.filter(c => {
+        const bal = getClientBalance(c);
+        if (currentFilter === 'debt' && bal <= 0) return false;
+        if (currentFilter === 'zero' && bal > 0) return false;
+        if (q) {
+          return (c.name || '').toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
 
-      if (query) {
-        list = list.filter(c =>
-          (c.name || '').toLowerCase().includes(query) ||
-          (c.phone || '').toLowerCase().includes(query) ||
-          (c.note || '').toLowerCase().includes(query)
-        );
-      }
+      list.sort((a, b) => {
+        if (sortBy === 'debt') return getClientBalance(b) - getClientBalance(a);
+        if (sortBy === 'recent') return getLastActivity(b) - getLastActivity(a);
+        return (a.name || '').localeCompare(b.name || '');
+      });
 
-      if (currentFilter === 'debt') {
-        list = list.filter(c => c.balance > 0);
-      } else if (currentFilter === 'paid') {
-        list = list.filter(c => c.balance <= 0);
-      }
-
-      if (currentFilter === 'highest') {
-        list.sort((a, b) => b.balance - a.balance);
-      } else {
-        list.sort((a, b) => new Date(b.lastDate || 0) - new Date(a.lastDate || 0));
-      }
-
-      if (list.length === 0) {
+      const container = document.getElementById('clientList');
+      if (!list.length) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-gray-200 p-8 text-center space-y-3">
-            <div class="text-4xl">📒</div>
-            <p class="text-sm font-extrabold text-gray-700">${appData.customers.length === 0 ? 'الدفتر باقي خاوي!' : 'ما كاين حتى زبون بهاد البحث'}</p>
-            <p class="text-xs text-gray-500">${appData.customers.length === 0 ? 'اضغط على "+ زبون جديد" الفوق أو جرّب البيانات التجريبية من الإعدادات.' : 'جرّب تقلّب بسمية أخرى أو اختار "الكل".'}</p>
-            ${appData.customers.length === 0 ? `<button type="button" onclick="loadDemoData()" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">✨ تعبئة زبناء تجريبيين</button>` : ''}
+          <div class="empty-state">
+            <div class="emoji">📒</div>
+            <h3>${t('emptyTitle')}</h3>
+            <p>${t('emptySub')}</p>
+            ${state.clients.length === 0 ? `<button class="btn btn-primary" onclick="loadDemoData()">${t('emptyDemoBtn')}</button>` : ''}
           </div>
         `;
         return;
       }
 
       container.innerHTML = list.map(c => {
-        const balColor = c.balance > 0 ? 'text-red-600' : (c.balance < 0 ? 'text-blue-600' : 'text-emerald-600');
-        const balText = c.balance > 0
-          ? `<span class="num-ltr">${formatMoney(c.balance)}</span> <span class="text-xs font-bold">درهم</span>`
-          : (c.balance < 0
-            ? `<span class="text-xs font-bold">تسبيق</span> <span class="num-ltr">${formatMoney(Math.abs(c.balance))}</span> <span class="text-xs">د</span>`
-            : `✓ خالص`);
-
+        const bal = getClientBalance(c);
+        const hasDebt = bal > 0;
+        const lastDate = getLastActivity(c);
         return `
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-3.5 space-y-3">
-            <!-- Top Clickable Area -> Opens Detail Modal -->
-            <div onclick="openDetailModal('${c.id}')" class="flex items-start justify-between gap-3 cursor-pointer">
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                  <h3 class="text-base font-black text-gray-900 truncate">${escapeHtml(c.name)}</h3>
-                </div>
-                ${c.note ? `<p class="text-xs font-semibold text-gray-500 truncate">${escapeHtml(c.note)}</p>` : ''}
-                <div class="flex items-center gap-2 text-[11px] font-bold text-gray-400 mt-1">
-                  ${c.phone ? `<span class="num-ltr">📞 ${escapeHtml(c.phone)}</span><span>•</span>` : ''}
-                  <span>${formatDateShort(c.lastDate)}</span>
+          <article class="client-card">
+            <div class="client-top" onclick="openDetail('${c.id}')">
+              <div style="min-width:0;">
+                <h3 class="client-name">${escapeHtml(c.name)}</h3>
+                <div class="client-meta">
+                  <span>📞 ${c.phone ? escapeHtml(c.phone) : t('noPhone')}</span>
+                  ${lastDate ? `<span>• ${fmtDate(lastDate)}</span>` : ''}
                 </div>
               </div>
-
-              <div class="text-left shrink-0">
-                <div class="text-xl font-black ${balColor}">${balText}</div>
+              <div class="balance-badge ${hasDebt ? 'has-debt' : 'zero'}">
+                ${hasDebt ? `${fmtNum(bal)} ${t('currency')}` : t('settled')}
               </div>
             </div>
-
-            <!-- Fast 1-Tap Action Buttons -->
-            <div class="grid grid-cols-12 gap-2 pt-2 border-t border-gray-100">
-              <button type="button" onclick="openTxModal('${c.id}', 'credit')" class="col-span-5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 active:scale-95 text-red-700 border border-red-200 text-xs font-black transition">
-                + كريدي
-              </button>
-              <button type="button" onclick="openTxModal('${c.id}', 'payment')" class="col-span-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-700 border border-emerald-200 text-xs font-black transition">
-                - خلّص
-              </button>
-              <button type="button" onclick="sendWhatsAppReminder('${c.id}')" title="تذكير بالواتساب" class="col-span-2 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 active:scale-95 text-white text-sm font-black flex items-center justify-center transition">
-                💬
-              </button>
+            <div class="card-actions">
+              <button class="btn btn-credit" onclick="openTxModal('${c.id}', 'credit')">${t('btnCredit')}</button>
+              <button class="btn btn-pay" onclick="openTxModal('${c.id}', 'pay')">${t('btnPay')}</button>
+              <button class="btn btn-wa" onclick="sendReminderWa('${c.id}')" title="WhatsApp">${t('btnWa')}</button>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
     }
 
-    // =========================================================================
-    // 4. ADD / EDIT / DELETE CUSTOMER
-    // =========================================================================
-    function openAddCustomerModal() {
-      document.getElementById('customerFormTitle').textContent = '➕ إضافة زبون جديد';
-      document.getElementById('editCustomerId').value = '';
-      document.getElementById('custNameInput').value = '';
-      document.getElementById('custPhoneInput').value = '';
-      document.getElementById('custNoteInput').value = '';
-      document.getElementById('custInitialDebtInput').value = '';
-      document.getElementById('initialBalanceGroup').classList.remove('hidden');
-      openModal('customerFormModal');
-      setTimeout(() => document.getElementById('custNameInput').focus(), 100);
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
-    function editCurrentDetailCustomer() {
-      const cust = appData.customers.find(c => c.id === activeDetailCustomerId);
-      if (!cust) return;
-      closeModal('detailModal');
-      document.getElementById('customerFormTitle').textContent = '✏️ تعديل معلومات الزبون';
-      document.getElementById('editCustomerId').value = cust.id;
-      document.getElementById('custNameInput').value = cust.name || '';
-      document.getElementById('custPhoneInput').value = cust.phone || '';
-      document.getElementById('custNoteInput').value = cust.note || '';
-      document.getElementById('initialBalanceGroup').classList.add('hidden');
-      openModal('customerFormModal');
-    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
-    function saveCustomerForm() {
-      const editId = document.getElementById('editCustomerId').value;
-      const name = document.getElementById('custNameInput').value.trim();
-      const phone = document.getElementById('custPhoneInput').value.trim();
-      const note = document.getElementById('custNoteInput').value.trim();
-      const initialDebt = Number(document.getElementById('custInitialDebtInput').value) || 0;
-
-      if (!name) {
-        showToast('يرجى كتابة سمية الزبون أولاً.', 'error');
-        return;
-      }
-
-      if (editId) {
-        const cust = appData.customers.find(c => c.id === editId);
-        if (cust) {
-          cust.name = name;
-          cust.phone = phone;
-          cust.note = note;
-        }
-        saveAppData();
-        closeModal('customerFormModal');
-        renderAll();
-        showToast('✅ تم تعديل معلومات الزبون.');
+    function openClientModal(clientId = null) {
+      document.getElementById('editClientId').value = clientId || '';
+      if (clientId) {
+        const c = state.clients.find(x => x.id === clientId);
+        if (!c) return;
+        document.getElementById('clientModalTitle').textContent = t('editClientTitle');
+        document.getElementById('clientNameInput').value = c.name;
+        document.getElementById('clientPhoneInput').value = c.phone || '';
+        document.getElementById('initialDebtGroup').style.display = 'none';
       } else {
-        const now = new Date().toISOString();
-        const newCust = {
-          id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        document.getElementById('clientModalTitle').textContent = t('addClientTitle');
+        document.getElementById('clientNameInput').value = '';
+        document.getElementById('clientPhoneInput').value = '';
+        document.getElementById('clientInitDebtInput').value = '';
+        document.getElementById('initialDebtGroup').style.display = 'block';
+      }
+      openModal('clientModal');
+      setTimeout(() => document.getElementById('clientNameInput').focus(), 120);
+    }
+
+    function saveClient() {
+      const id = document.getElementById('editClientId').value;
+      const name = document.getElementById('clientNameInput').value.trim();
+      const phone = document.getElementById('clientPhoneInput').value.trim();
+      const initDebt = parseFloat(document.getElementById('clientInitDebtInput').value) || 0;
+
+      if (!name) return showToast(t('tEnterName'));
+
+      if (id) {
+        const c = state.clients.find(x => x.id === id);
+        if (c) { c.name = name; c.phone = phone; }
+      } else {
+        const newClient = {
+          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           name,
           phone,
-          note,
-          createdAt: now,
-          transactions: []
+          createdAt: Date.now(),
+          txs: []
         };
-        if (initialDebt > 0) {
-          newCust.transactions.unshift({
-            id: 'tx-' + Date.now(),
+        if (initDebt > 0) {
+          newClient.txs.push({
+            id: 'tx_' + Date.now(),
             type: 'credit',
-            amount: initialDebt,
-            note: 'كريدي قديم من الدفتر',
-            date: now
+            amount: initDebt,
+            note: t('initDebtNote'),
+            date: Date.now()
           });
         }
-        appData.customers.unshift(newCust);
-        saveAppData();
-        closeModal('customerFormModal');
-        renderAll();
-        showToast(`✅ تمت إضافة "${name}" للدفتر!`);
+        state.clients.unshift(newClient);
       }
+      persist();
+      closeModal('clientModal');
+      render();
+      if (id && activeClientId === id) openDetail(id);
+      showToast(t('tSaved'));
     }
 
-    function requestDeleteCustomer(custId) {
-      const cust = appData.customers.find(c => c.id === custId);
-      if (!cust) return;
-      showConfirmDialog(
-        'حذف الزبون نهائياً',
-        `واش متأكد بغيتي تمسح "${cust.name}" مع جميع العمليات ديالو؟ هاد العملية ما كتراجعش.`,
-        () => {
-          appData.customers = appData.customers.filter(c => c.id !== custId);
-          saveAppData();
-          closeModal('detailModal');
-          renderAll();
-          showToast('تم حذف الزبون من الدفتر.', 'info');
-        }
-      );
-    }
+    function openTxModal(clientId, type) {
+      const c = state.clients.find(x => x.id === clientId);
+      if (!c) return;
+      activeClientId = clientId;
+      activeTxType = type;
+      const bal = getClientBalance(c);
 
-    // =========================================================================
-    // 5. FAST CALCULATOR-STYLE TRANSACTION MODAL
-    // =========================================================================
-    function openTxModal(custId, type = 'credit') {
-      const cust = appData.customers.find(c => c.id === custId);
-      if (!cust) return;
-      activeTxCustomerId = custId;
-      const bal = getCustomerBalance(cust);
+      document.getElementById('txModalTitle').textContent = type === 'credit' ? t('txCreditTitle') : t('txPayTitle');
+      document.getElementById('txClientName').textContent = c.name;
+      const balEl = document.getElementById('txClientBal');
+      balEl.textContent = `${fmtNum(bal)} ${t('currency')}`;
+      balEl.style.color = bal > 0 ? 'var(--danger)' : 'var(--success)';
 
-      document.getElementById('txCustomerName').textContent = cust.name;
-      document.getElementById('txCurrentBalance').textContent = `${formatMoney(bal)} درهم`;
       document.getElementById('txAmountInput').value = '';
       document.getElementById('txNoteInput').value = '';
 
-      setTxType(type);
-      openModal('txModal');
-      setTimeout(() => document.getElementById('txAmountInput').focus(), 100);
-    }
-
-    function openTxFromDetail(type) {
-      closeModal('detailModal');
-      openTxModal(activeDetailCustomerId, type);
-    }
-
-    function setTxType(type) {
-      activeTxType = type;
-      const cBtn = document.getElementById('txTypeCreditBtn');
-      const pBtn = document.getElementById('txTypePaymentBtn');
-      const amtInput = document.getElementById('txAmountInput');
-      const confirmBtn = document.getElementById('txConfirmBtn');
       const payAllBtn = document.getElementById('payAllBtn');
+      payAllBtn.style.display = (type === 'pay' && bal > 0) ? 'inline-flex' : 'none';
+      payAllBtn.textContent = `${t('payAll')} (${fmtNum(bal)} ${t('currency')})`;
 
-      const cust = appData.customers.find(c => c.id === activeTxCustomerId);
-      const bal = cust ? getCustomerBalance(cust) : 0;
+      const confirmBtn = document.getElementById('confirmTxBtn');
+      confirmBtn.className = 'btn ' + (type === 'credit' ? 'btn-danger' : 'btn-success');
+      confirmBtn.textContent = type === 'credit' ? t('confirmCredit') : t('confirmPay');
 
-      if (type === 'credit') {
-        cBtn.className = 'py-2.5 rounded-xl text-sm font-black transition bg-red-600 text-white shadow-sm';
-        pBtn.className = 'py-2.5 rounded-xl text-sm font-black transition text-gray-600';
-        amtInput.className = 'w-full py-4 px-4 rounded-2xl border-2 border-red-200 bg-red-50/40 text-center text-3xl font-black text-gray-900 focus:outline-none focus:border-red-500';
-        confirmBtn.className = 'w-full py-4 rounded-2xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-black shadow-lg transition';
-        confirmBtn.textContent = '✅ تسجيل الكريدي (+)';
-        payAllBtn.classList.add('hidden');
-      } else {
-        pBtn.className = 'py-2.5 rounded-xl text-sm font-black transition bg-emerald-600 text-white shadow-sm';
-        cBtn.className = 'py-2.5 rounded-xl text-sm font-black transition text-gray-600';
-        amtInput.className = 'w-full py-4 px-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 text-center text-3xl font-black text-gray-900 focus:outline-none focus:border-emerald-500';
-        confirmBtn.className = 'w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-base font-black shadow-lg transition';
-        confirmBtn.textContent = '✅ تسجيل الخلاص (-)';
-        payAllBtn.classList.toggle('hidden', bal <= 0);
-      }
+      openModal('txModal');
+      setTimeout(() => document.getElementById('txAmountInput').focus(), 120);
     }
 
-    function addQuickAmount(val) {
-      const input = document.getElementById('txAmountInput');
-      const current = Number(input.value) || 0;
-      input.value = current + val;
+    function addPreset(val) {
+      const inp = document.getElementById('txAmountInput');
+      const cur = parseFloat(inp.value) || 0;
+      inp.value = fmtNum(cur + val);
     }
 
     function fillPayAll() {
-      const cust = appData.customers.find(c => c.id === activeTxCustomerId);
-      if (!cust) return;
-      const bal = getCustomerBalance(cust);
-      if (bal > 0) {
-        document.getElementById('txAmountInput').value = bal;
-      }
+      const c = state.clients.find(x => x.id === activeClientId);
+      if (!c) return;
+      const bal = getClientBalance(c);
+      if (bal > 0) document.getElementById('txAmountInput').value = fmtNum(bal);
     }
 
-    function setQuickNote(txt) {
-      document.getElementById('txNoteInput').value = txt;
-    }
-
-    function confirmTransaction() {
-      const cust = appData.customers.find(c => c.id === activeTxCustomerId);
-      if (!cust) return;
-      const amount = Number(document.getElementById('txAmountInput').value);
+    function saveTransaction() {
+      const amount = parseFloat(document.getElementById('txAmountInput').value);
+      if (!amount || amount <= 0) return showToast(t('tValidAmount'));
       const note = document.getElementById('txNoteInput').value.trim();
+      const c = state.clients.find(x => x.id === activeClientId);
+      if (!c) return;
 
-      if (!amount || amount <= 0) {
-        showToast('دخل المبلغ بالدرهم أولاً.', 'error');
-        return;
-      }
-
-      cust.transactions = cust.transactions || [];
-      cust.transactions.unshift({
-        id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+      c.txs = c.txs || [];
+      c.txs.unshift({
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         type: activeTxType,
         amount,
-        note: note || (activeTxType === 'credit' ? 'كريدي' : 'خلاص'),
-        date: new Date().toISOString()
+        note,
+        date: Date.now()
       });
-
-      saveAppData();
+      persist();
       closeModal('txModal');
-      renderAll();
-
-      if (activeTxType === 'credit') {
-        showToast(`تم تسجيل +${formatMoney(amount)} درهم كريدي على ${cust.name}`);
-      } else {
-        showToast(`تم تسجيل -${formatMoney(amount)} درهم خلاص من ${cust.name}`);
-      }
+      render();
+      if (document.getElementById('detailModal').classList.contains('open')) openDetail(activeClientId);
+      showToast(t('tSaved'));
     }
 
-    // =========================================================================
-    // 6. CUSTOMER DETAIL MODAL & WHATSAPP INTEGRATION
-    // =========================================================================
-    function openDetailModal(custId) {
-      const cust = appData.customers.find(c => c.id === custId);
-      if (!cust) return;
-      activeDetailCustomerId = custId;
-      const bal = getCustomerBalance(cust);
+    function openDetail(clientId) {
+      const c = state.clients.find(x => x.id === clientId);
+      if (!c) return;
+      activeClientId = clientId;
+      const bal = getClientBalance(c);
 
-      document.getElementById('detailName').textContent = cust.name;
-      const subParts = [];
-      if (cust.phone) subParts.push('📞 ' + cust.phone);
-      if (cust.note) subParts.push(cust.note);
-      document.getElementById('detailSubInfo').textContent = subParts.join(' • ') || 'بدون رقم هاتف';
+      document.getElementById('detailName').textContent = c.name;
+      document.getElementById('detailPhone').textContent = c.phone ? ('📞 ' + c.phone) : t('noPhone');
+      const balEl = document.getElementById('detailBalance');
+      balEl.textContent = `${fmtNum(bal)} ${t('currency')}`;
+      balEl.style.color = bal > 0 ? 'var(--danger)' : 'var(--success)';
 
-      const balEl = document.getElementById('detailBalanceDisplay');
-      if (bal > 0) {
-        balEl.className = 'text-3xl font-black mt-0.5 text-red-600';
-        balEl.innerHTML = `<span class="num-ltr">${formatMoney(bal)}</span> <span class="text-base">درهم</span>`;
-      } else if (bal < 0) {
-        balEl.className = 'text-3xl font-black mt-0.5 text-blue-600';
-        balEl.innerHTML = `<span class="text-base">تسبيق</span> <span class="num-ltr">${formatMoney(Math.abs(bal))}</span> <span class="text-base">درهم</span>`;
+      const listEl = document.getElementById('txHistoryList');
+      if (!c.txs || !c.txs.length) {
+        listEl.innerHTML = `<p style="text-align:center;color:var(--muted);font-size:13px;">${t('noTx')}</p>`;
       } else {
-        balEl.className = 'text-3xl font-black mt-0.5 text-emerald-600';
-        balEl.textContent = '✓ خالص (0 درهم)';
+        listEl.innerHTML = c.txs.map(tx => `
+          <div class="tx-item">
+            <div>
+              <div class="tx-type ${tx.type}">
+                ${tx.type === 'credit' ? '+' : '-'} ${fmtNum(tx.amount)} ${t('currency')}
+                <span style="font-weight:600;font-size:12px;">(${tx.type === 'credit' ? t('txCreditLabel') : t('txPayLabel')})</span>
+              </div>
+              <div class="tx-note">${fmtDate(tx.date)}${tx.note ? ' • ' + escapeHtml(tx.note) : ''}</div>
+            </div>
+            <button class="tx-del" onclick="deleteTx('${c.id}', '${tx.id}')">✕</button>
+          </div>
+        `).join('');
       }
-
-      const callLink = document.getElementById('detailCallLink');
-      if (cust.phone) {
-        callLink.href = 'tel:' + cust.phone.replace(/\s+/g, '');
-        callLink.classList.remove('opacity-40', 'pointer-events-none');
-      } else {
-        callLink.href = '#';
-        callLink.classList.add('opacity-40', 'pointer-events-none');
-      }
-
-      renderDetailHistory(cust);
       openModal('detailModal');
     }
 
-    function renderDetailHistory(cust) {
-      const container = document.getElementById('detailHistoryList');
-      const txs = cust.transactions || [];
+    function openTxFromDetail(type) { openTxModal(activeClientId, type); }
+    function editFromDetail() { openClientModal(activeClientId); }
 
-      if (txs.length === 0) {
-        container.innerHTML = `<p class="text-center text-xs text-gray-400 py-6">ما كاين حتى عملية مسجلة لهاد الزبون.</p>`;
-        return;
-      }
-
-      container.innerHTML = txs.map(tx => {
-        const isCredit = tx.type === 'credit';
-        return `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${isCredit ? 'bg-red-50/40 border-red-100' : 'bg-emerald-50/40 border-emerald-100'}">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-gray-900">${escapeHtml(tx.note || (isCredit ? 'كريدي' : 'خلاص'))}</div>
-              <div class="text-[11px] font-semibold text-gray-400 mt-0.5">${formatDateShort(tx.date)}</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="text-sm font-black ${isCredit ? 'text-red-600' : 'text-emerald-600'} num-ltr">
-                ${isCredit ? '+' : '-'}${formatMoney(tx.amount)} د
-              </span>
-              <button type="button" onclick="requestDeleteTransaction('${cust.id}', '${tx.id}')" class="w-7 h-7 rounded-lg bg-white border border-gray-200 text-gray-400 hover:text-red-600 text-xs font-bold" title="حذف العملية">🗑️</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+    function deleteTx(clientId, txId) {
+      if (!confirm(t('cDeleteTx'))) return;
+      const c = state.clients.find(x => x.id === clientId);
+      if (!c) return;
+      c.txs = (c.txs || []).filter(x => x.id !== txId);
+      persist();
+      render();
+      openDetail(clientId);
+      showToast(t('tDeleted'));
     }
 
-    function requestDeleteTransaction(custId, txId) {
-      showConfirmDialog(
-        'حذف العملية',
-        'واش متأكد بغيتي تمسح هاد العملية من سجل الزبون؟',
-        () => {
-          const cust = appData.customers.find(c => c.id === custId);
-          if (!cust) return;
-          cust.transactions = (cust.transactions || []).filter(t => t.id !== txId);
-          saveAppData();
-          renderDetailHistory(cust);
-          openDetailModal(custId);
-          renderAll();
-          showToast('تم حذف العملية وتحديث الحساب.', 'info');
+    function deleteCurrentClient() {
+      if (!confirm(t('cDeleteClient'))) return;
+      state.clients = state.clients.filter(x => x.id !== activeClientId);
+      persist();
+      closeModal('detailModal');
+      render();
+      showToast(t('tDeleted'));
+    }
+
+    function sendReminderWa(clientId) {
+      const c = state.clients.find(x => x.id === clientId);
+      if (!c) return;
+      const bal = Math.max(0, getClientBalance(c));
+      const shop = state.shopName || t('defaultShop');
+      const msg = t('waReminder')(shop, c.name, fmtNum(bal));
+      const phone = formatMoroccanPhone(c.phone);
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function sendStatementWa() {
+      const c = state.clients.find(x => x.id === activeClientId);
+      if (!c) return;
+      const bal = getClientBalance(c);
+      const shop = state.shopName || t('defaultShop');
+      let msg = t('waStatementHeader')(shop, c.name, fmtNum(bal));
+      const recent = (c.txs || []).slice(0, 10);
+      recent.forEach(tx => {
+        const sign = tx.type === 'credit' ? '🔴 +' : '🟢 -';
+        msg += `\n${sign}${fmtNum(tx.amount)} ${t('currency')} (${fmtDate(tx.date)})${tx.note ? ' - ' + tx.note : ''}`;
+      });
+      const phone = formatMoroccanPhone(c.phone);
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function openSettings() {
+      document.getElementById('shopNameInput').value = state.shopName || '';
+      document.getElementById('pinInput').value = '';
+      openModal('settingsModal');
+    }
+
+    function saveShopName() {
+      state.shopName = document.getElementById('shopNameInput').value.trim();
+      persist();
+      applyLanguage();
+      showToast(t('tSaved'));
+    }
+
+    function backupToWhatsApp() {
+      const shop = state.shopName || t('defaultShop');
+      let total = 0;
+      const lines = state.clients.map((c, idx) => {
+        const bal = getClientBalance(c);
+        if (bal > 0) total += bal;
+        return `${idx + 1}. ${c.name}: ${fmtNum(bal)} ${t('currency')}`;
+      });
+      const msg = t('waBackupHeader')(shop, fmtNum(total), fmtDate(Date.now())) + '\n' + lines.join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `karni-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(t('tSaved'));
+    }
+
+    function importJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.clients)) throw new Error('bad');
+          state.clients = data.clients;
+          if (data.shopName !== undefined) state.shopName = data.shopName;
+          persist();
+          applyLanguage();
+          closeModal('settingsModal');
+          showToast(t('tImportOk'));
+        } catch (err) {
+          showToast(t('tImportErr'));
         }
-      );
+      };
+      reader.readAsText(file);
+      e.target.value = '';
     }
 
-    function sendWhatsAppReminder(custId) {
-      const cust = appData.customers.find(c => c.id === custId);
-      if (!cust) return;
-      const phone = normalizeMoroccanPhone(cust.phone);
-      if (!phone) {
-        showToast('هاد الزبون ما عندوش رقم تليفون مسجّل. عدّل ملفو وزيد الرقم.', 'error');
-        return;
-      }
-      const bal = getCustomerBalance(cust);
-      const shop = appData.settings.shopName || 'الحانوت';
-      const msg = bal > 0
-        ? `السلام عليكم ${cust.name}، نتمنى تكون بخير.\nتذكير بسيط من ${shop}: المجموع الحالي ديال الكريدي هو *${formatMoney(bal)} درهم*.\nالله ييسّر الأمور، ومرحبا بك فـ أي وقت.`
-        : `السلام عليكم ${cust.name}، تحية طيبة من ${shop}. حسابك معنا خالص الحمد لله (0 درهم). مرحبا بك ديما!`;
-
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    function printLedger() {
+      closeModal('settingsModal');
+      setTimeout(() => window.print(), 200);
     }
 
-    function sendWhatsAppStatement(custId) {
-      const cust = appData.customers.find(c => c.id === custId);
-      if (!cust) return;
-      const phone = normalizeMoroccanPhone(cust.phone);
-      if (!phone) {
-        showToast('هاد الزبون ما عندوش رقم تليفون مسجّل.', 'error');
-        return;
-      }
-      const bal = getCustomerBalance(cust);
-      const shop = appData.settings.shopName || 'الحانوت';
-      const recent = (cust.transactions || []).slice(0, 5);
-
-      let lines = `📒 *كشف حساب — ${shop}*\nالزبون: ${cust.name}\n------------------\n`;
-      if (recent.length > 0) {
-        lines += `آخر العمليات:\n`;
-        recent.forEach(tx => {
-          const sign = tx.type === 'credit' ? '🔴 +' : '🟢 -';
-          lines += `${sign}${formatMoney(tx.amount)} د (${tx.note}) — ${formatDateShort(tx.date)}\n`;
-        });
-        lines += `------------------\n`;
-      }
-      lines += `*المجموع الحالي: ${formatMoney(bal)} درهم*`;
-
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines)}`, '_blank');
+    function savePin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (!/^[0-9]{4}$/.test(val)) return showToast(t('tPin4'));
+      state.pin = val;
+      persist();
+      document.getElementById('pinInput').value = '';
+      showToast(t('tPinSet'));
     }
 
-    // =========================================================================
-    // 7. DAILY LOG TAB (الحركة اليومية)
-    // =========================================================================
-    function renderDailyLog() {
-      document.getElementById('todayDateBadge').textContent = new Date().toLocaleDateString('ar-MA', {
-        weekday: 'long', day: 'numeric', month: 'long'
-      });
-
-      let todayCredit = 0;
-      let todayPaid = 0;
-      const allTxs = [];
-
-      appData.customers.forEach(c => {
-        (c.transactions || []).forEach(tx => {
-          allTxs.push({ ...tx, customerName: c.name, customerId: c.id });
-          if (isTodayIso(tx.date)) {
-            if (tx.type === 'credit') todayCredit += Number(tx.amount) || 0;
-            else todayPaid += Number(tx.amount) || 0;
-          }
-        });
-      });
-
-      document.getElementById('dailyTotalCredit').textContent = formatMoney(todayCredit);
-      document.getElementById('dailyTotalPaid').textContent = formatMoney(todayPaid);
-
-      allTxs.sort((a, b) => new Date(b.date) - new Date(a.date));
-      const container = document.getElementById('dailyLogList');
-
-      if (allTxs.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl border border-gray-200 p-8 text-center text-xs font-bold text-gray-400">ما كاين حتى عملية مسجلة لحد الآن.</div>`;
-        return;
-      }
-
-      container.innerHTML = allTxs.slice(0, 50).map(tx => {
-        const isCredit = tx.type === 'credit';
-        return `
-          <div onclick="openDetailModal('${tx.customerId}')" class="bg-white rounded-2xl border border-gray-200/80 p-3.5 flex items-center justify-between gap-3 cursor-pointer hover:border-emerald-300 transition">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-base font-black shrink-0 ${isCredit ? 'bg-red-50 text-red-600' : 'bg-emerald-50 text-emerald-600'}">
-                ${isCredit ? '↗' : '↙'}
-              </div>
-              <div class="min-w-0">
-                <div class="text-sm font-black text-gray-900 truncate">${escapeHtml(tx.customerName)}</div>
-                <div class="text-xs font-semibold text-gray-500 truncate">${escapeHtml(tx.note)} • ${formatDateShort(tx.date)}</div>
-              </div>
-            </div>
-            <div class="text-sm font-black shrink-0 num-ltr ${isCredit ? 'text-red-600' : 'text-emerald-600'}">
-              ${isCredit ? '+' : '-'}${formatMoney(tx.amount)} د
-            </div>
-          </div>
-        `;
-      }).join('');
+    function removePin() {
+      state.pin = '';
+      persist();
+      showToast(t('tPinOff'));
     }
 
-    // =========================================================================
-    // 8. SETTINGS, PIN LOCK & 3 BACKUP METHODS
-    // =========================================================================
-    function renderSettingsUI() {
-      document.getElementById('settingShopName').value = appData.settings.shopName || '';
-      document.getElementById('settingShopPhone').value = appData.settings.shopPhone || '';
-      document.getElementById('pinToggleCheckbox').checked = Boolean(appData.settings.pinEnabled);
-      document.getElementById('pinSetupBox').classList.toggle('hidden', !appData.settings.pinEnabled);
-      document.getElementById('pinCodeInput').value = appData.settings.pinCode || '';
-    }
-
-    function saveShopSettings() {
-      appData.settings.shopName = document.getElementById('settingShopName').value.trim() || 'كارني الحانوت';
-      appData.settings.shopPhone = document.getElementById('settingShopPhone').value.trim();
-      saveAppData();
-      renderAll();
-      showToast('✅ تم حفظ معلومات الحانوت بنجاح.');
-    }
-
-    function handlePinToggle() {
-      const checked = document.getElementById('pinToggleCheckbox').checked;
-      document.getElementById('pinSetupBox').classList.toggle('hidden', !checked);
-      if (!checked) {
-        appData.settings.pinEnabled = false;
-        saveAppData();
-        showToast('تم إيقاف القفل بالرقم السري.', 'info');
-      }
-    }
-
-    function savePinCode() {
-      const pin = (document.getElementById('pinCodeInput').value || '').replace(/\D/g, '');
-      if (pin.length !== 4) {
-        showToast('الرقم السري خاصو يكون فيه 4 أرقام بالضبط.', 'error');
-        return;
-      }
-      appData.settings.pinEnabled = true;
-      appData.settings.pinCode = pin;
-      saveAppData();
-      showToast('🔒 تم تفعيل قفل الدفتر بنجاح!');
-    }
-
-    function pressPinKey(digit) {
-      if (pinInputBuffer.length >= 4) return;
-      pinInputBuffer += digit;
-      updatePinDots();
-      if (pinInputBuffer.length === 4) {
-        if (pinInputBuffer === appData.settings.pinCode) {
-          document.getElementById('pinLockScreen').classList.add('hidden');
-          document.getElementById('pinLockScreen').classList.remove('flex');
-          pinInputBuffer = '';
-          updatePinDots();
+    function pinPress(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      renderPinDots();
+      if (enteredPin.length === 4) {
+        if (enteredPin === state.pin) {
+          document.getElementById('pinOverlay').classList.remove('show');
+          enteredPin = '';
+          renderPinDots();
         } else {
-          document.getElementById('pinErrorMsg').textContent = 'الرقم السري غالط، عاود جرّب';
+          document.getElementById('pinError').textContent = t('pinWrong');
           setTimeout(() => {
-            pinInputBuffer = '';
-            updatePinDots();
+            enteredPin = '';
+            renderPinDots();
           }, 450);
         }
       }
     }
-
-    function backspacePinKey() {
-      pinInputBuffer = pinInputBuffer.slice(0, -1);
-      updatePinDots();
-    }
-
-    function clearPinInput() {
-      pinInputBuffer = '';
-      document.getElementById('pinErrorMsg').textContent = '';
-      updatePinDots();
-    }
-
-    function updatePinDots() {
-      const dots = document.querySelectorAll('#pinDots span');
-      dots.forEach((d, idx) => {
-        if (idx < pinInputBuffer.length) {
-          d.className = 'w-4 h-4 rounded-full bg-white border-2 border-white transition';
-        } else {
-          d.className = 'w-4 h-4 rounded-full border-2 border-white/60 transition';
-        }
+    function pinClear() { enteredPin = ''; document.getElementById('pinError').textContent = ''; renderPinDots(); }
+    function pinBack() { enteredPin = enteredPin.slice(0, -1); renderPinDots(); }
+    function renderPinDots() {
+      document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => {
+        d.classList.toggle('filled', i < enteredPin.length);
       });
     }
 
-    // Backup 1: WhatsApp Self-Backup
-    function sendFullBackupWhatsApp() {
-      const shop = appData.settings.shopName || 'كارني الحانوت';
-      const dateStr = new Date().toLocaleDateString('fr-MA');
-      let total = 0;
-      let text = `📒 *نسخة احتياطية — ${shop}*\n📅 التاريخ: ${dateStr}\n====================\n`;
-
-      appData.customers.forEach((c, i) => {
-        const bal = getCustomerBalance(c);
-        if (bal > 0) total += bal;
-        text += `${i + 1}. ${c.name}: *${formatMoney(bal)} درهم*${c.phone ? ' (' + c.phone + ')' : ''}\n`;
-      });
-
-      text += `====================\n💰 *إجمالي الكريدي: ${formatMoney(total)} درهم*`;
-
-      const selfPhone = normalizeMoroccanPhone(appData.settings.shopPhone);
-      const url = selfPhone
-        ? `https://wa.me/${selfPhone}?text=${encodeURIComponent(text)}`
-        : `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank');
-    }
-
-    // Backup 2: JSON Export & Import
-    function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const dateTag = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `Karni_El_Hanout_Backup_${dateTag}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('⬇️ تم تحميل ملف النسخة الاحتياطية (JSON).');
-    }
-
-    function importJsonBackup(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || !Array.isArray(parsed.customers)) {
-            throw new Error('ملف غير صالح');
-          }
-          appData = {
-            settings: { ...appData.settings, ...(parsed.settings || {}) },
-            customers: parsed.customers
-          };
-          saveAppData();
-          renderAll();
-          renderSettingsUI();
-          showToast(`✅ تم استرجاع ${appData.customers.length} زبون بنجاح!`);
-        } catch (err) {
-          showToast('❌ تعذر قراءة ملف النسخة الاحتياطية.', 'error');
-        } finally {
-          event.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // Backup 3: Clean Print / PDF
-    function printPdfReport() {
-      const shop = appData.settings.shopName || 'كارني الحانوت';
-      const dateStr = new Date().toLocaleDateString('fr-MA');
-      let total = 0;
-
-      const rows = appData.customers.map((c, idx) => {
-        const bal = getCustomerBalance(c);
-        if (bal > 0) total += bal;
-        return `
-          <tr>
-            <td style="border:1px solid #ccc;padding:8px;text-align:center;">${idx + 1}</td>
-            <td style="border:1px solid #ccc;padding:8px;font-weight:bold;">${escapeHtml(c.name)}</td>
-            <td style="border:1px solid #ccc;padding:8px;direction:ltr;text-align:center;">${escapeHtml(c.phone || '—')}</td>
-            <td style="border:1px solid #ccc;padding:8px;text-align:center;font-weight:bold;color:${bal > 0 ? '#dc2626' : '#16a34a'};">${formatMoney(bal)} درهم</td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('printReportArea').innerHTML = `
-        <div style="font-family:Cairo,Tahoma,sans-serif;">
-          <h1 style="text-align:center;font-size:22px;margin-bottom:4px;">📒 ${escapeHtml(shop)} — لائحة الكريدي</h1>
-          <p style="text-align:center;font-size:13px;color:#555;margin-bottom:16px;">التاريخ: ${dateStr} • إجمالي الكريدي: <strong>${formatMoney(total)} درهم</strong></p>
-          <table style="width:100%;border-collapse:collapse;font-size:13px;">
-            <thead>
-              <tr style="background:#f3f4f6;">
-                <th style="border:1px solid #ccc;padding:8px;">#</th>
-                <th style="border:1px solid #ccc;padding:8px;text-align:right;">سمية الزبون</th>
-                <th style="border:1px solid #ccc;padding:8px;">التليفون</th>
-                <th style="border:1px solid #ccc;padding:8px;">الحساب الحالي</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      `;
-      window.print();
-    }
-
-    // Demo Data & Clear All
     function loadDemoData() {
       const now = Date.now();
-      const hr = 3600 * 1000;
-      appData.customers = [
+      const demo = [
         {
-          id: 'demo-1',
-          name: 'الحاج عبد الله',
-          phone: '0661234567',
-          note: 'الدار اللي حدا الجامع',
-          createdAt: new Date(now - 72 * hr).toISOString(),
-          transactions: [
-            { id: 'dtx-1', type: 'credit', amount: 85, note: 'تقدية ودقيق وزيت', date: new Date(now - 2 * hr).toISOString() },
-            { id: 'dtx-2', type: 'payment', amount: 50, note: 'خلاص جزء من الكريدي', date: new Date(now - 26 * hr).toISOString() },
-            { id: 'dtx-3', type: 'credit', amount: 120, note: 'بوطا غاز وتقدية', date: new Date(now - 50 * hr).toISOString() }
+          id: 'demo_1',
+          name: state.lang === 'ar' ? 'سي محمد مول الطاكسي' : 'Mohammed Taxi',
+          phone: '0612345678',
+          createdAt: now - 86400000 * 3,
+          txs: [
+            { id: 'dtx1', type: 'credit', amount: 45, note: state.lang === 'ar' ? 'سكر وأتاي وزيت' : 'Sucre, thé, huile', date: now - 3600000 * 2 },
+            { id: 'dtx2', type: 'pay', amount: 100, note: state.lang === 'ar' ? 'تسبيق' : 'Avance', date: now - 3600000 * 5 },
+            { id: 'dtx3', type: 'credit', amount: 185, note: state.lang === 'ar' ? 'تقدية السيمانة' : 'Courses semaine', date: now - 86400000 * 2 }
           ]
         },
         {
-          id: 'demo-2',
-          name: 'سي محمد مول الطاكسي',
-          phone: '0672345678',
-          note: 'طاكسي صغير',
-          createdAt: new Date(now - 48 * hr).toISOString(),
-          transactions: [
-            { id: 'dtx-4', type: 'credit', amount: 42, note: 'خبز وحليب وفرماج', date: new Date(now - 1 * hr).toISOString() },
-            { id: 'dtx-5', type: 'credit', amount: 20, note: 'شحن 20 درهم', date: new Date(now - 18 * hr).toISOString() }
+          id: 'demo_2',
+          name: state.lang === 'ar' ? 'الحاجة فاطمة (دار 14)' : 'Hajja Fatima (N°14)',
+          phone: '0661987654',
+          createdAt: now - 86400000 * 5,
+          txs: [
+            { id: 'dtx4', type: 'credit', amount: 62.5, note: state.lang === 'ar' ? 'حليب وخبز وفرماج' : 'Lait, pain, fromage', date: now - 7200000 }
           ]
         },
         {
-          id: 'demo-3',
-          name: 'رشيد الخياط',
-          phone: '0653456789',
-          note: 'المحل فـ الزنقة 4',
-          createdAt: new Date(now - 96 * hr).toISOString(),
-          transactions: [
-            { id: 'dtx-6', type: 'payment', amount: 100, note: 'خلّص الكل', date: new Date(now - 3 * hr).toISOString() },
-            { id: 'dtx-7', type: 'credit', amount: 100, note: 'تقدية السيمانة', date: new Date(now - 40 * hr).toISOString() }
-          ]
-        },
-        {
-          id: 'demo-4',
-          name: 'أمينة أم ياسين',
+          id: 'demo_3',
+          name: state.lang === 'ar' ? 'يوسف الميكانيكي' : 'Youssef Mécanicien',
           phone: '0701122334',
-          note: 'العمارة B الطابق 2',
-          createdAt: new Date(now - 30 * hr).toISOString(),
-          transactions: [
-            { id: 'dtx-8', type: 'credit', amount: 230, note: 'زيت 5 لتر + سكر + أتاي', date: new Date(now - 5 * hr).toISOString() }
+          createdAt: now - 86400000 * 1,
+          txs: [
+            { id: 'dtx5', type: 'pay', amount: 50, note: state.lang === 'ar' ? 'خلّص كلشي' : 'Tout payé', date: now - 1800000 },
+            { id: 'dtx6', type: 'credit', amount: 50, note: state.lang === 'ar' ? 'كارتة ومشروب' : 'Recharge & boisson', date: now - 86400000 }
           ]
         }
       ];
-      saveAppData();
-      switchTab('customers');
-      showToast('✨ تم تعبئة 4 زبناء تجريبيين بنجاح!');
+      state.clients = [...demo, ...state.clients];
+      persist();
+      closeModal('settingsModal');
+      render();
+      showToast(t('tDemoLoaded'));
     }
 
-    function requestClearAllData() {
-      showConfirmDialog(
-        'مسح جميع البيانات',
-        'واش متأكد 100% بغيتي تمسح جميع الزبناء والكريدي اللي فـ الدفتر؟ تأكد أنك درتي نسخة احتياطية قبل المسح.',
-        () => {
-          showConfirmDialog(
-            'تأكيد أخير',
-            'غادي يتمسح كلشي نهائياً دابا. واش نكملو؟',
-            () => {
-              appData.customers = [];
-              saveAppData();
-              renderAll();
-              showToast('تم تفريغ الدفتر بالكامل.', 'info');
-            }
-          );
-        }
-      );
+    function clearAllData() {
+      if (!confirm(t('cResetAll'))) return;
+      state.clients = [];
+      persist();
+      closeModal('settingsModal');
+      render();
+      showToast(t('tDeleted'));
     }
 
-    // =========================================================================
-    // 9. INITIALIZATION
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
-      loadAppData();
-      if (appData.settings.pinEnabled && appData.settings.pinCode) {
-        const lockEl = document.getElementById('pinLockScreen');
-        lockEl.classList.remove('hidden');
-        lockEl.classList.add('flex');
-      }
-      renderAll();
+    // PWA Install & Service Worker
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').classList.add('show');
     });
+
+    async function triggerInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('installBanner').classList.remove('show');
+      }
+      deferredPrompt = null;
+    }
+
+    window.addEventListener('online', updateOnlineBadge);
+    window.addEventListener('offline', updateOnlineBadge);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Init
+    applyLanguage();
+    if (state.pin) {
+      document.getElementById('pinOverlay').classList.add('show');
+    }
   </script>
 </body>
 </html>
